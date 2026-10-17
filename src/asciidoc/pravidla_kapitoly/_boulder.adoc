@@ -197,7 +197,7 @@ Finální body za boulder je větší hodnota z <<ppkkb-a,a.>> nebo <<ppkkb-b,b.
 . Nastane-li na nějaké pozici remíza, bude v každém kole rozhodnuto postupně podle následujících kritérií:
 .. [[ppkk-a]]zpětným hodnocením, tedy podle umístění soutěžících v předchozím kole. Toto kritérium se nepoužije u prvního kola závodu a v případě, že předchozí kolo lezlo více skupin na rozdílných boulderech;
 .. [[ppkk-b]]pokud porovnání podle <<ppkk-a,a.>> nerozhodlo, pak nižším celkovým počtem pokusů na úspěšně dokončených boulderech v daném kole;
-.. [[ppkk-c]]pokud porovnání podle <<ppkk-a,a.>> a <<ppkk-b,b.>> nerozhodlo, pak nižším celkovým počtem pokusů potřebných k získání zón v daném kole.
+.. [[ppkk-c]]pokud porovnání podle <<ppkk-a,a.>> a <<ppkk-b,b.>> nerozhodlo, pak nižším celkovým počtem pokusů potřebných k získání zón v daném kole, a to včetně zón na úspěšně dokončených boulderech.
 . Nastane-li remíza i po aplikování <<ppkk-a,a.>>, <<ppkk-b,b.>> a <<ppkk-c,c.>>, pak příslušní závodníci budou hodnoceni na stejné pozici.
 
 [#stanoveny-pocet-soutezicich-pro-kazde-kolo-boulder]
