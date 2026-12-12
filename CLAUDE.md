@@ -1,0 +1,100 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Czech Climbing Federation (ČHS) competition rules and regulations, written in AsciiDoc. The repository produces official PDF and HTML documents for sport climbing rules, implementing regulations for adult and youth leagues.
+
+Language of all content is **Czech**.
+
+## Build Commands
+
+**HTML generation (Maven + AsciidoctorJ):**
+```bash
+mvn -B process-resources
+```
+Output: `target/generated-docs/*.html`
+
+**PDF generation (Docker):**
+```bash
+docker run --rm -v $(pwd):/documents/ asciidoctor/docker-asciidoctor \
+  asciidoctor-pdf -r asciidoctor-mathematical -a compress -a mathematical-format=svg -v src/asciidoc/*.adoc
+```
+
+**PDF generation (local asciidoctor-pdf):**
+```bash
+bash build.sh
+```
+Output: `target/generated-docs/*.pdf`
+
+There are no tests or linters configured.
+
+## Architecture
+
+### Document structure
+
+- `src/asciidoc/index.adoc` — landing page linking all documents
+- `src/asciidoc/pravidla_sl.adoc` — main rules document, includes chapter files via `:includedir: pravidla_kapitoly`
+- `src/asciidoc/pravidla_kapitoly/_*.adoc` — individual rule chapters (boulder, lead/difficulty, speed, disciplinary, protests, glossary, etc.)
+- `src/asciidoc/provadeci_predpisy_*.adoc` — implementing regulations per league level (adults, youth 1st/2nd/3rd league, regional)
+- `src/asciidoc/vyjimky_z_pravidel_*.adoc` — rule exemptions for specific youth leagues
+- `src/asciidoc/souhrn_zmen_*.adoc` — annual change summaries
+
+### Localization and theming
+
+- `locale/_attributes.adoc` / `locale/_attributes-cs.adoc` — Czech i18n attributes (included at top of each document)
+- `theme/chs-theme.yml` — PDF theme customization (headings, fonts)
+
+### Key conventions
+
+- Chapter files are prefixed with `_` (AsciiDoc include convention)
+- All `.adoc` files set `:lang: cs` and include locale attributes as first lines
+- Version/date injected via Maven properties (`revnumber`, `revdate`) or GitHub Actions
+- PDF generation is handled by Docker workflow (Maven PDF execution is commented out in pom.xml)
+
+## Formulář protestu (`src/docs/`)
+
+Dvojjazyčný (CZ/EN) formulář **„Podání protestu na závodě ČHS / Appeal Form"** — jedna strana A4, hlavička s logem ČHS. Strukturou vychází z oficiálního IFSC Appeal Form, ale je přizpůsobený pravidlům ČHS (kapitola 9): **Kategorie** a **Skupina** jsou volná textová pole (ČHS má mnoho kategorií, na rozdíl od WC, kde jsou checkboxy), porotu tvoří Hlavní rozhodčí / Delegát ČHS / Hlavní stavěč.
+
+Ve stejné složce je i **„Záznam o úrazu na akcích ČHS"** (jednojazyčně česky, ČHS hlavička + patička s kontakty, tečkované vyplňovací řádky) — generátor `build_uraz.py`, výstup `Zaznam_o_urazu_CHS.{docx,pdf}`. Stabilizovaná verze originálu `Záznam o úrazu.docx` (opravené překlepy: „jiné osoby", „preventivních opatření", „Kontakt na zákonného zástupce").
+
+Dále je zde informační leták **„Protest na závodě ČHS – desatero nejen pro rodiče"** (1 strana A4, ČHS hlavička, 10 číslovaných bodů + červený rámeček o důsledcích chování rodiče/trenéra) — generátor `build_desatero_protesty.py`, výstup `Protest_desatero_rodice.{docx,pdf}`. Je to **výtah z pravidel** (kap. 3, 8, 9) pro doprovod závodníků: postup při změně hodnocení po prohlídce videa, lhůty a poplatky za protest, konečnost rozhodnutí odvolací poroty, karty a disciplinární komise. Každý bod cituje článek pravidel v závorce — **při změně pravidel je nutné čísla článků zkontrolovat**.
+
+Soubory:
+- `build_form.py` — generátor formuláře protestu (Python, [python-docx](https://python-docx.readthedocs.io/))
+- `build_uraz.py` — generátor záznamu o úrazu (tentýž přístup, tab-leader tečkované linky)
+- `build_desatero_protesty.py` — generátor desatera pro rodiče (rámečky přes 1buňkové tabulky se stínováním)
+- `logo_chs.png` — logo do hlavičky (vkládá se přímo do dokumentu)
+- `Protest_formular_CHS.{docx,pdf}` — formulář protestu (editovatelný + finální PDF, 1 strana)
+- `Zaznam_o_urazu_CHS.{docx,pdf}` — záznam o úrazu (1 strana)
+- `Protest_desatero_rodice.{docx,pdf}` — desatero pro rodiče (1 strana)
+- `Záznam o úrazu.docx` — originální předloha (vstup, needitujeme)
+
+### Přegenerování
+
+```bash
+cd src/docs
+python build_form.py            # → Protest_formular_CHS.docx   (vyžaduje: pip install python-docx)
+python build_uraz.py            # → Zaznam_o_urazu_CHS.docx     (záznam o úrazu)
+python build_desatero_protesty.py  # → Protest_desatero_rodice.docx (desatero pro rodiče)
+```
+
+Export do PDF (Windows + nainstalovaný Word, bez dalších závislostí) přes PowerShell:
+
+```powershell
+cd src/docs
+$w = New-Object -ComObject Word.Application; $w.Visible = $false
+$d = $w.Documents.Open("$PWD\Protest_formular_CHS.docx")
+$d.SaveAs([ref]"$PWD\Protest_formular_CHS.pdf", [ref]17)   # 17 = wdFormatPDF
+$d.Close($false); $w.Quit()
+```
+
+(Případně stačí `.docx` otevřít ve Wordu a dát Uložit jako → PDF.)
+
+### Úpravy
+
+- Popisky jsou dvojjazyčné přes pomocné funkce `bilabel()` / `bilabel_inline()` / `opts()` (CZ tučně + EN šedě kurzívou).
+- **Odkazy na pravidla** v prohlášení a poznámkách pod čarou jsou navázané na kapitolu 9 (`pravidla_kapitoly/_protesty.adoc`): lhůta 5 min a podání Hl. rozhodčímu (9.1.3, 9.5.1), protestné 500 Kč a (ne)vrácení (9.7), konečnost rozhodnutí (9.6). **Při změně pravidel je nutné tyto texty ve `build_form.py` aktualizovat.**
+- Stavy rozhodnutí: Přijat/Successful, Zamítnut/Unsuccessful, Neplatný/Invalid (9.1.4–9.1.5), Nerozhodnutelný/Undetermined (9.2.3).
+- Layout je vyladěný na **1 stranu A4**. Když přidáš obsah a přeteče na 2. stranu, ubírej prázdné řádky v boxech (Doplňující informace / Zdůvodnění) nebo velikosti písma — viz historie laděním v komentářích.
