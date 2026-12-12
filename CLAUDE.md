@@ -45,6 +45,8 @@ Workflow `.github/workflows/publikace.yml` (HTML přes Maven, PDF v Docker image
 - **Rok** = nejvyšší `src/asciidoc/souhrn_zmen_YYYY.adoc`. Nový ročník tedy začíná větví `SL<rok>` a přidáním souhrnu změn; název větve musí rok odpovídat.
 - **Verze** = `1.<rok-2020>.<BUILD_BASE + číslo běhu>`, datum = den buildu. Maven je přebírá přes `-Drules.revnumber` / `-Drules.revdate` (lokálně se bere `project.version` z `pom.xml`).
 - Index odkazuje na `pravidla-pdf.zip` a `pravidla-html.zip`, workflow je vytváří při každé publikaci.
+- **Servisní změny** (`README.md`, `CLAUDE.md`, `src/docs/**`, `build.sh`, `convert.cmd`, `.gitignore`) workflow nespouští (`paths-ignore` u push i PR). Cokoli jiného lze přeskočit značkou `[skip ci]` ve zprávě commitu; ručně jde build vždy spustit přes *Run workflow* (`workflow_dispatch`).
+- **Práva:** ruleset „main – jen správce“ (push/merge do `main` jen role admin), ruleset pro `SL20*` zakazuje smazání a force-push; spolupracovníci (write) commitují do `SL<rok>`. Review probíhá v pull requestu `SL<rok>` → `main` (postup pro neprogramátory v README).
 - **Nastavení v GitHubu:** repository secrets `CHS_PRAVIDLA_HOSTNAME` (hostname, případně s protokolem `sftp://…`; bez protokolu se doplní `ftp://`), `CHS_PRAVIDLA_USERNAME`, `CHS_PRAVIDLA_PASSWORD`; repository variable `CHS_PRAVIDLA_DIR` (cesta ke složce pravidel na serveru), volitelně `FTP_SSL` = `force` (výchozí, FTPS) nebo `allow`. Environment `produkce` s povinným schválením. Bez hostname nebo cesty workflow nahrání přeskočí; release do složky bez `pravidla_sl.html` skript zastaví (pojistka proti špatné cestě).
 
 ## Architecture

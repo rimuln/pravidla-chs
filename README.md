@@ -38,16 +38,46 @@ Potřebuješ účet na GitHubu a pozvánku od správce do repozitáře (přijde 
 
 > Když GitHub místo toho nabídne „Create a new branch / Propose changes“, jsi nejspíš ve větvi `main`. Nic se neděje – změnu klidně odešli jako návrh (pull request) a správce ji převezme. Příště ale nejdřív přepni na `SL2027`.
 
-### Připomínka nebo komentář (bez změny textu)
+### Rychlá připomínka (bez změny textu)
 
-- **Ke konkrétnímu řádku:** otevři [historii změn](https://github.com/rimuln/pravidla-chs/commits/SL2027), klikni na změnu, najeď myší na řádek a klikni na modré **+**. Napiš komentář a ulož.
-- **K celé změně:** ve stejném místě úplně dole je pole pro komentář.
+- **K jedné konkrétní změně:** otevři [historii změn](https://github.com/rimuln/pravidla-chs/commits/SL2027), klikni na změnu, najeď myší na řádek a klikni na modré **+**. Napiš komentář a ulož. Komentář k celé změně jde napsat úplně dole na téže stránce.
 - **Obecný podnět** („v pravidlech chybí…“, „nesouhlasím s…“): založ [nový Issue](https://github.com/rimuln/pravidla-chs/issues/new) – stačí nadpis a popis.
 - Kohokoli můžeš do komentáře přizvat napsáním `@` a jeho jména na GitHubu.
+
+Na systematické pročtení všech změn je lepší review – viz další kapitola.
 
 ### Větší úpravy více souborů najednou
 
 Na stránce repozitáře stiskni klávesu **`.`** (tečka). Otevře se editor ve stylu Visual Studio Code přímo v prohlížeči ([github.dev](https://github.dev/rimuln/pravidla-chs/tree/SL2027)), kde lze upravit víc souborů a uložit je jednou změnou: vlevo ikona větvení → napsat popis → **Commit & Push**. Opět pozor, aby dole vlevo byla větev `SL2027`.
+
+## Review – pročtení a připomínkování změn
+
+Všechny změny návrhu oproti platným pravidlům jsou pohromadě v **pull requestu „Pravidla 2027“** (návrh na převzetí větve `SL2027` do `main`). Najdeš ho na záložce [Pull requests](https://github.com/rimuln/pravidla-chs/pulls). Je to hlavní místo pro diskusi: komentáře zůstanou u řádků, ke kterým patří, a všichni je vidí pohromadě. Pull request se průběžně doplňuje o každou novou úpravu ve větvi `SL2027`.
+
+### Jak na to
+
+1. Otevři pull request a přepni na záložku **Files changed**.
+   Zeleně je nový text, červeně odstraněný. Vlevo je seznam změněných souborů.
+2. **Komentář k řádku:** najeď myší na řádek a klikni na modré **+** (víc řádků najednou: klikni na **+** u prvního a táhni myší dolů).
+   - **Add single comment** – komentář se odešle hned (vhodné pro jednu rychlou poznámku).
+   - **Start a review** – komentáře se sbírají a odešlou se najednou, až budeš hotový(á). Vhodné, když procházíš víc věcí.
+3. **Návrh konkrétního znění:** v okně komentáře klikni na ikonu **±** (*Add a suggestion*). Objeví se původní text – přepiš ho tak, jak by měl znít. Autor pak návrh převezme jedním kliknutím (**Commit suggestion**), nic se nemusí přepisovat ručně.
+4. Hotové soubory si můžeš odškrtnout políčkem **Viewed** – sbalí se a příště uvidíš jen to, co se od té doby změnilo.
+5. Nakonec vpravo nahoře **Submit review** (případně *Review changes*), napiš shrnutí a vyber:
+   - **Comment** – jen připomínky,
+   - **Approve** – za mě souhlas,
+   - **Request changes** – takhle to vydat nejde, je potřeba upravit.
+
+### Odpovědi a vyřízení připomínek
+
+- Na komentář se odpovídá přímo pod ním (**Reply…**), diskuse tak zůstane u daného místa.
+- Když je připomínka vyřešená (text opraven nebo dohodnuto, že zůstane), klikne autor nebo správce na **Resolve conversation**. Vyřízené připomínky se sbalí a nepletou se.
+- Přehled všech komentářů a nových úprav je na záložce **Conversation**.
+- Aby ti chodila upozornění e-mailem, klikni v pull requestu vpravo na **Subscribe** (případně na stránce repozitáře **Watch**).
+
+### Bez pull requestu
+
+Rozdíl mezi návrhem a platnou verzí je vidět i v [porovnání main…SL2027](https://github.com/rimuln/pravidla-chs/compare/main...SL2027) a změny posledních dnů v [historii změn](https://github.com/rimuln/pravidla-chs/commits/SL2027). Komentovat jde i tam (viz výše), ale komentáře se pak rozptýlí po jednotlivých změnách.
 
 ## Přehled souborů (`src/asciidoc/`)
 
@@ -108,3 +138,5 @@ Pošli správci e-mail s popisem, co je potřeba opravit (ideálně s odkazem na
 ## Pro správce
 
 Technické podrobnosti (build, publikace na web, verzování, nastavení GitHubu) jsou v [CLAUDE.md](CLAUDE.md).
+
+Změny jen servisních souborů (README, CLAUDE.md, `src/docs/`, `build.sh` …) build ani nahrání na web nespouštějí. Jakoukoli jinou změnu lze bez buildu uložit se značkou `[skip ci]` ve zprávě commitu.

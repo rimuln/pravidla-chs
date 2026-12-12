@@ -3,11 +3,30 @@ name: Build a publikace pravidel
 # push do SL20xx  → build + návrh do /<rok>/ na webu (environment "navrh")
 # PR do main      → jen build (kontrola)
 # push do main    → build + release do rootu webu (environment "produkce", čeká na schválení)
+#
+# Servisní změny (README, CLAUDE.md, formuláře v src/docs, lokální skripty) build ani nahrání nespouští.
+# Jinak lze build přeskočit značkou [skip ci] ve zprávě commitu; ručně ho jde vždy spustit přes "Run workflow".
 on:
   push:
     branches: [ main, 'SL20*' ]
+    paths-ignore:   # servisní soubory – stejný seznam i u pull_request
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'src/docs/**'
+      - 'build.sh'
+      - 'convert.cmd'
+      - '.gitignore'
+      - '.github/modernize/**'
   pull_request:
     branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'src/docs/**'
+      - 'build.sh'
+      - 'convert.cmd'
+      - '.gitignore'
+      - '.github/modernize/**'
   workflow_dispatch:
 
 permissions:
