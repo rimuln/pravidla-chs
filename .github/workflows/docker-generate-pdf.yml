@@ -11,14 +11,15 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
-    container: asciidoctor/docker-asciidoctor 
+    container: asciidoctor/docker-asciidoctor:1.108.1
     steps:
     - name: Get build number
       id: get-build
-      uses: mlilback/build-number@v1
-      with:
-        base: 5
-        run-id: ${{ github.run_number }}
+      # base 5 + číslo běhu (dříve akce mlilback/build-number@v1, node16, neudržovaná)
+      run: |
+        BUILD_NUMBER=$((5 + ${{ github.run_number }}))
+        echo "BUILD_NUMBER=$BUILD_NUMBER" >> $GITHUB_ENV
+        echo "build-number=$BUILD_NUMBER" >> $GITHUB_OUTPUT
 
     - name: Get current date
       id: date
@@ -34,13 +35,13 @@ jobs:
         echo "Number: ${{ steps.get-build.outputs.build-number }}"
         echo "Version: $VERSION"
 
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       
     - name: Run asciidoctor-pdf
       run: asciidoctor-pdf -r asciidoctor-mathematical -a compress -a mathematical-format=svg -a revdate=$NOW -a revnumber=$VERSION src/asciidoc/*.adoc
     
     - name: Archive generated pdf's
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: pravidla-pdf-${{ steps.get-build.outputs.build-number }}
         path: src/asciidoc/*.pdf

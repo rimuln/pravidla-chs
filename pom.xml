@@ -12,25 +12,12 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.build.timestamp.format>dd.MM.yyyy</maven.build.timestamp.format>
-        <asciidoctor.maven.plugin.version>3.1.1</asciidoctor.maven.plugin.version>
-        <asciidoctorj.version>3.0.0</asciidoctorj.version>
-        <asciidoctorj.pdf.version>2.3.19</asciidoctorj.pdf.version>
-        <jruby.version>9.4.9.0</jruby.version>
+        <asciidoctor.maven.plugin.version>3.2.0</asciidoctor.maven.plugin.version>
+        <asciidoctorj.version>3.1.0</asciidoctorj.version>
+        <asciidoctorj.pdf.version>2.3.28</asciidoctorj.pdf.version>
+        <jruby.version>9.4.16.1</jruby.version>
     </properties>
 
-    <repositories>
-        <repository>
-            <id>jboss-public-repository-group</id>
-            <url>https://repository.jboss.org/nexus/content/groups/public/</url>
-            <layout>default</layout>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
     <build>
         <defaultGoal>process-resources</defaultGoal>
             <plugins>
@@ -57,7 +44,6 @@
                     </dependencies>
                     <configuration>
                         <sourceDirectory>src/asciidoc</sourceDirectory>
-                        <headerFooter>true</headerFooter>
                         <attributes>
                             <imagesdir>images</imagesdir>
                             <revnumber>${project.version}</revnumber>

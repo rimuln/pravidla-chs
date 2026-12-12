@@ -18,7 +18,7 @@ Output: `target/generated-docs/*.html`
 
 **PDF generation (Docker):**
 ```bash
-docker run --rm -v $(pwd):/documents/ asciidoctor/docker-asciidoctor \
+docker run --rm -v $(pwd):/documents/ asciidoctor/docker-asciidoctor:1.108.1 \
   asciidoctor-pdf -r asciidoctor-mathematical -a compress -a mathematical-format=svg -v src/asciidoc/*.adoc
 ```
 
@@ -76,7 +76,7 @@ Soubory:
 
 ```bash
 cd src/docs
-python build_form.py            # → Protest_formular_CHS.docx   (vyžaduje: pip install python-docx)
+python build_form.py            # → Protest_formular_CHS.docx   (vyžaduje: pip install -r requirements.txt)
 python build_uraz.py            # → Zaznam_o_urazu_CHS.docx     (záznam o úrazu)
 python build_desatero_protesty.py  # → Protest_desatero_rodice.docx (desatero pro rodiče)
 ```
