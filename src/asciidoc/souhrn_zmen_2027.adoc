@@ -21,3 +21,6 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 Na základě pravidel World Climbing pro rok 2026 upraveno rozhodování remízy v Boulderu (<<pravidla_sl.adoc#poradi-po-kazdem-kole-boulder,Pořadí po každém kole>>). V každém kole po zpětném hodnocení rozhoduje nižší celkový počet pokusů na úspěšně dokončených boulderech a poté nižší celkový počet pokusů na zóny. Platí i pro jednokolové závody. Zrušeno zvláštní rozřazování prvních tří míst ve finále podle počtu topů a zón na 1., 2. atd. pokus.
 
+Omezení startu závodníků s vyšší výkonností ve 2. a 3. lize mládeže se opět stanovuje podle Žebříčku závodníků ČHS (<<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Omezení startu závodníků s vyšší výkonností>>). Zavedeny dvě úrovně omezení: pro 2. a 3. ligu a jen pro 3. ligu. Nahrazuje přechodné opatření 2026 podle umístění v ČP a na MČR.
+// TODO SL2027: doplnit konkrétní parametry, až budou rozhodnuté.
+
