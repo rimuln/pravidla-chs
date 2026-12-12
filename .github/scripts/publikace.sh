@@ -33,11 +33,21 @@ case "${FTP_SSL:-force}" in
 esac
 
 # Každé volání má tvrdý limit: lftp při výpadku spojení jinak zkouší znovu donekonečna a job by visel.
-NET="set net:timeout 20; set net:max-retries 2; set net:reconnect-interval-base 5; set net:reconnect-interval-max 10; set net:persist-retries 0"
+NET="set net:timeout 20; set net:max-retries 5; set net:reconnect-interval-base 5; set net:reconnect-interval-max 10; set net:persist-retries 0"
 ftp() {
   timeout "${2:-900}" lftp -u "$FTP_USER" --env-password -e "$SSL; $NET; set cmd:fail-exit true; $1; bye" "$FTP_URL"
 }
 exists() { ftp "cls -d '$1'" 60 >/dev/null 2>&1; }
+# Přenosy (mirror) se při chybě opakují; mirror napodruhé přenese jen soubory, které se liší (i useknuté).
+ftp_retry() {
+  local i
+  for i in 1 2 3; do
+    ftp "$1" && return 0
+    echo "::warning::Přenos selhal (pokus $i/3), opakuji…" >&2
+    sleep 10
+  done
+  return 1
+}
 
 # Ověření připojení hned na začátku (rychlá a srozumitelná chyba při špatném hostu/heslu/TLS)
 if ! ftp "cls -d '$ROOT'" 60 >/dev/null; then
@@ -48,7 +58,7 @@ fi
 case "$MODE" in
   navrh)
     echo "Návrh $YEAR → $FTP_DIR/$YEAR/"
-    ftp "mkdir -p -f '$FTP_DIR/$YEAR'; mirror -R --delete --no-perms --verbose=1 '$SITE' '$FTP_DIR/$YEAR'"
+    ftp_retry "mkdir -p -f '$FTP_DIR/$YEAR'; mirror -R --delete --no-perms --verbose=1 '$SITE' '$FTP_DIR/$YEAR'"
     ;;
 
   release)
@@ -70,17 +80,17 @@ case "$MODE" in
       if [ "$LIVE_YEAR" -lt "$YEAR" ]; then
         TMP=$(mktemp -d)
         echo "Archivace rootu → $FTP_DIR/$LIVE_YEAR/"
-        ftp "mirror --no-perms --exclude-glob 20??/ --exclude-glob .* '$ROOT' '$TMP/archiv'"
+        ftp_retry "mirror --no-perms --exclude-glob 20??/ --exclude-glob .* '$ROOT' '$TMP/archiv'"
         # Odkazy na předchozí roky jsou v indexu relativní ("2025") – v archivu musí vést o úroveň výš
         sed -i -E 's#href="(20[0-9]{2})/?"#href="../\1/"#g' "$TMP/archiv/index.html"
-        ftp "mkdir -p -f '$FTP_DIR/$LIVE_YEAR'; mirror -R --no-perms --verbose=1 '$TMP/archiv' '$FTP_DIR/$LIVE_YEAR'"
+        ftp_retry "mkdir -p -f '$FTP_DIR/$LIVE_YEAR'; mirror -R --no-perms --verbose=1 '$TMP/archiv' '$FTP_DIR/$LIVE_YEAR'"
         rm -rf "$TMP"
       fi
     fi
 
     # 2. Nový web do rootu (bez --delete: složky 20xx/ a cizí soubory zůstávají)
     echo "Release $YEAR → $ROOT"
-    ftp "mirror -R --no-perms --exclude-glob 20??/ --verbose=1 '$SITE' '$ROOT'"
+    ftp_retry "mirror -R --no-perms --exclude-glob 20??/ --verbose=1 '$SITE' '$ROOT'"
 
     # 3. Úklid návrhu
     if exists "$FTP_DIR/$YEAR"; then
