@@ -30,6 +30,23 @@ Output: `target/generated-docs/*.pdf`
 
 There are no tests or linters configured.
 
+## Publikace na web (CI/CD)
+
+Produkce: https://www.horosvaz.cz/pravidla-sportovniho-lezeni/ – root obsahuje aktuální ročník, podsložky `2021/`, `2022/` … archivy minulých ročníků (kopie tehdejšího rootu).
+
+Workflow `.github/workflows/publikace.yml` (HTML přes Maven, PDF v Docker image, nahrání přes lftp skriptem `.github/scripts/publikace.sh`):
+
+| událost | výsledek |
+|---|---|
+| push do větve `SL20xx` | návrh do `/<rok>/` na webu, verze `1.<rok-2020>.<build>-NÁVRH` (environment `navrh`) |
+| PR do `main` | jen build (kontrola) |
+| push / merge do `main` | release do rootu po schválení (environment `produkce`): archivace rootu minulého ročníku do `/<rok-1>/` (jen jednou, podle verze v rootu, s opravou odkazů na předchozí roky), nahrání rootu (nemaže složky `20xx/` ani cizí soubory), smazání návrhu `/<rok>/` |
+
+- **Rok** = nejvyšší `src/asciidoc/souhrn_zmen_YYYY.adoc`. Nový ročník tedy začíná větví `SL<rok>` a přidáním souhrnu změn; název větve musí rok odpovídat.
+- **Verze** = `1.<rok-2020>.<BUILD_BASE + číslo běhu>`, datum = den buildu. Maven je přebírá přes `-Drules.revnumber` / `-Drules.revdate` (lokálně se bere `project.version` z `pom.xml`).
+- Index odkazuje na `pravidla-pdf.zip` a `pravidla-html.zip`, workflow je vytváří při každé publikaci.
+- **Nastavení v GitHubu:** repository secrets `CHS_PRAVIDLA_HOSTNAME` (hostname, případně s protokolem `sftp://…`; bez protokolu se doplní `ftp://`), `CHS_PRAVIDLA_USERNAME`, `CHS_PRAVIDLA_PASSWORD`; repository variable `CHS_PRAVIDLA_DIR` (cesta ke složce pravidel na serveru), volitelně `FTP_SSL` = `force` (výchozí, FTPS) nebo `allow`. Environment `produkce` s povinným schválením. Bez hostname nebo cesty workflow nahrání přeskočí; release do složky bez `pravidla_sl.html` skript zastaví (pojistka proti špatné cestě).
+
 ## Architecture
 
 ### Document structure

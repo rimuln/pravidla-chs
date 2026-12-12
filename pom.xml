@@ -16,6 +16,9 @@
         <asciidoctorj.version>3.1.0</asciidoctorj.version>
         <asciidoctorj.pdf.version>2.3.28</asciidoctorj.pdf.version>
         <jruby.version>9.4.16.1</jruby.version>
+        <!-- verze a datum v hlavičce dokumentů; CI je přepisuje přes -Drules.revnumber / -Drules.revdate -->
+        <rules.revnumber>${project.version}</rules.revnumber>
+        <rules.revdate>${maven.build.timestamp}</rules.revdate>
     </properties>
 
     <build>
@@ -46,8 +49,8 @@
                         <sourceDirectory>src/asciidoc</sourceDirectory>
                         <attributes>
                             <imagesdir>images</imagesdir>
-                            <revnumber>${project.version}</revnumber>
-                            <revdate>${maven.build.timestamp}</revdate>
+                            <revnumber>${rules.revnumber}</revnumber>
+                            <revdate>${rules.revdate}</revdate>
                         </attributes>
                         <enableVerbose>true</enableVerbose> 
                     </configuration>
