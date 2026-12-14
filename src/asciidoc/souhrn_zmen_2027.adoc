@@ -1,0 +1,26 @@
+:lang: cs
+include::../../locale/_attributes.adoc[]
+:title-page:
+:imagesdir: ./images
+:!chapter-label:
+:!section-refsig:
+:!chapter-refsig:
+:stem: latexmath
+:xrefstyle: short
+:toc: left
+:toclevels: 2
+= Souhrn změn v pravidlech a prováděcích předpisech pro rok 2027
+Český horolezecký svaz
+v1.7, 1.1.2027
+:title-logo-image: image:logo_chs.jpg[image,width=313,height=164,align="center"]
+:sectnums:
+
+ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
+
+- *Změny v1.7.SNAPSHOT*
+
+Na základě pravidel World Climbing pro rok 2026 upraveno rozhodování remízy v Boulderu (<<pravidla_sl.adoc#poradi-po-kazdem-kole-boulder,Pořadí po každém kole>>). V každém kole po zpětném hodnocení rozhoduje nižší celkový počet pokusů na úspěšně dokončených boulderech a poté nižší celkový počet pokusů na zóny. Platí i pro jednokolové závody. Zrušeno zvláštní rozřazování prvních tří míst ve finále podle počtu topů a zón na 1., 2. atd. pokus.
+
+Omezení startu závodníků s vyšší výkonností ve 2. a 3. lize mládeže se opět stanovuje podle Žebříčku závodníků ČHS (<<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Omezení startu závodníků s vyšší výkonností>>). Zavedeny dvě úrovně omezení: pro 2. a 3. ligu a jen pro 3. ligu. Nahrazuje přechodné opatření 2026 podle umístění v ČP a na MČR. Závodníkům, kteří přecházejí do vyšší věkové kategorie U11, U13, U15 nebo U17, se pro obě úrovně omezení bodový zisk násobí koeficientem 0,8; u přechodu do U19 a U21 se koeficient neuplatní. Kategorie U11 nemá omezení pro 2. ligu, jen omezení pro 3. ligu.
+// TODO SL2027: doplnit konkrétní parametry, až budou rozhodnuté.
+

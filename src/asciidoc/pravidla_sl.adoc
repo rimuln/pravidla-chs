@@ -9,9 +9,9 @@ include::../../locale/_attributes.adoc[]
 :stem: latexmath
 :xrefstyle: short
 :toc: left
-= Pravidla sportovního lezení ČHS 2026
+= Pravidla sportovního lezení ČHS 2027
 Český horolezecký svaz
-v1.6, 1.1.2026
+v1.7, 1.1.2027
 :title-logo-image: image:logo_chs.jpg[image,width=313,height=164,align="center"]
 
 ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]

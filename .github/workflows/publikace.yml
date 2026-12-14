@@ -1,0 +1,150 @@
+name: Build a publikace pravidel
+
+# push do SL20xx  → build + návrh do /<rok>/ na webu (environment "navrh")
+# PR do main      → jen build (kontrola)
+# push do main    → build + release do rootu webu (environment "produkce", čeká na schválení)
+#
+# Servisní změny (README, CLAUDE.md, formuláře v src/docs, lokální skripty) build ani nahrání nespouští.
+# Jinak lze build přeskočit značkou [skip ci] ve zprávě commitu; ručně ho jde vždy spustit přes "Run workflow".
+on:
+  push:
+    branches: [ main, 'SL20*' ]
+    paths-ignore:   # servisní soubory – stejný seznam i u pull_request
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'src/docs/**'
+      - 'build.sh'
+      - 'convert.cmd'
+      - '.gitignore'
+      - '.github/modernize/**'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'src/docs/**'
+      - 'build.sh'
+      - 'convert.cmd'
+      - '.gitignore'
+      - '.github/modernize/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publikace-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Číslo buildu = BUILD_BASE + číslo běhu. Navazuje na dřívější docker-generate-pdf.yml
+  # (5 + run_number, poslední vydaná verze 1.6.167).
+  BUILD_BASE: 170
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+      year: ${{ steps.m.outputs.year }}
+      version: ${{ steps.m.outputs.version }}
+      revdate: ${{ steps.m.outputs.revdate }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        name: Rok, verze a režim
+        run: |
+          # Rok = nejvyšší souhrn_zmen_YYYY.adoc (nový ročník začíná přidáním souhrnu změn)
+          YEAR=$(printf '%s\n' src/asciidoc/souhrn_zmen_*.adoc | sed -E 's/.*_([0-9]{4})\.adoc$/\1/' | sort -n | tail -1)
+          VERSION="1.$(( YEAR - 2020 )).$(( BUILD_BASE + GITHUB_RUN_NUMBER ))"
+          case "$GITHUB_EVENT_NAME:$GITHUB_REF_NAME" in
+            push:main|workflow_dispatch:main) MODE=release ;;
+            push:SL20*|workflow_dispatch:SL20*)
+              MODE=navrh; VERSION="$VERSION-NÁVRH"
+              if [ "$GITHUB_REF_NAME" != "SL$YEAR" ]; then
+                echo "::error::Větev $GITHUB_REF_NAME neodpovídá roku $YEAR (nejvyšší souhrn_zmen_*.adoc)"; exit 1
+              fi ;;
+            *) MODE=kontrola ;;
+          esac
+          {
+            echo "mode=$MODE"; echo "year=$YEAR"; echo "version=$VERSION"
+            echo "revdate=$(TZ=Europe/Prague date +%d.%m.%Y)"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  html:
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: 25
+          distribution: temurin
+          cache: maven
+      - name: HTML (AsciidoctorJ)
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+          REVDATE: ${{ needs.meta.outputs.revdate }}
+        run: mvn -B process-resources "-Drules.revnumber=$VERSION" "-Drules.revdate=$REVDATE"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pravidla-html-${{ needs.meta.outputs.version }}
+          path: |
+            target/generated-docs/
+            !target/generated-docs/pravidla_kapitoly
+
+  pdf:
+    needs: meta
+    runs-on: ubuntu-latest
+    container: asciidoctor/docker-asciidoctor:1.108.1
+    steps:
+      - uses: actions/checkout@v7
+      - name: PDF (asciidoctor-pdf)
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+          REVDATE: ${{ needs.meta.outputs.revdate }}
+        run: asciidoctor-pdf -r asciidoctor-mathematical -a compress -a mathematical-format=svg -a "revdate=$REVDATE" -a "revnumber=$VERSION" src/asciidoc/*.adoc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pravidla-pdf-${{ needs.meta.outputs.version }}
+          path: src/asciidoc/*.pdf
+
+  publikace:
+    needs: [meta, html, pdf]
+    if: needs.meta.outputs.mode != 'kontrola'
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ needs.meta.outputs.mode == 'release' && 'produkce' || 'navrh' }}
+      url: ${{ needs.meta.outputs.mode == 'release' && 'https://www.horosvaz.cz/pravidla-sportovniho-lezeni/' || format('https://www.horosvaz.cz/pravidla-sportovniho-lezeni/{0}/', needs.meta.outputs.year) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pravidla-*-${{ needs.meta.outputs.version }}
+          path: site
+          merge-multiple: true
+      - name: Zipy ke stažení (odkazuje na ně index.html)
+        run: |
+          cd site
+          zip -q -9 pravidla-pdf.zip ./*.pdf
+          zip -q -9 -r pravidla-html.zip ./*.html asciidoctor.css images
+          ls -la
+      - name: Instalace lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Nahrání na web
+        env:
+          # repository secrets z roku 2021; hostname může být i s protokolem (sftp://…), jinak se doplní ftp://
+          FTP_URL: ${{ secrets.CHS_PRAVIDLA_HOSTNAME }}
+          FTP_USER: ${{ secrets.CHS_PRAVIDLA_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.CHS_PRAVIDLA_PASSWORD }}
+          # cesta ke složce pravidel na serveru (repository secret, případně variable)
+          FTP_DIR: ${{ secrets.CHS_PRAVIDLA_DIR || vars.CHS_PRAVIDLA_DIR }}
+          FTP_SSL: ${{ vars.FTP_SSL || 'force' }}
+        run: |
+          if [ -z "$FTP_URL" ] || [ -z "$FTP_DIR" ]; then
+            echo "::warning::FTP není nastavené (secrets CHS_PRAVIDLA_HOSTNAME/USERNAME/PASSWORD, variable CHS_PRAVIDLA_DIR) – nahrání přeskočeno"
+            exit 0
+          fi
+          bash .github/scripts/publikace.sh "${{ needs.meta.outputs.mode }}" "${{ needs.meta.outputs.year }}" site

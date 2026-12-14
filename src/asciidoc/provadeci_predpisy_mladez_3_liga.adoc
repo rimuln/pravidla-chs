@@ -9,16 +9,16 @@ include::../../locale/_attributes.adoc[]
 :xrefstyle: short
 :toc: left
 :toclevels: 2
-= Prováděcí předpisy ČHS pro závody 3. ligy ve sportovním lezení dětí a mládeže pro rok 2026
+= Prováděcí předpisy ČHS pro závody 3. ligy ve sportovním lezení dětí a mládeže pro rok 2027
 Český horolezecký svaz
-v1.6, 1.1.2026
+v1.7, 1.1.2027
 :title-logo-image: image:logo_chs.jpg[image,width=313,height=164,align="center"]
 :sectnums:
 
 ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 == Obecně
-. Závody 3. ligy v lezení dětí a mládeže jsou organizovány Českým horolezeckým svazem a jsou primárně určené pro začínající závodníky kteří v roce 2026 dosáhnou věku 7 až 19 let.  Tomu odpovídají obtížnosti lezeckých cest a boulderů.
+. Závody 3. ligy v lezení dětí a mládeže jsou organizovány Českým horolezeckým svazem a jsou primárně určené pro začínající závodníky kteří v roce 2027 dosáhnou věku 7 až 19 let.  Tomu odpovídají obtížnosti lezeckých cest a boulderů.
 
 
 == Pořadatel 
@@ -48,7 +48,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 . Dodatečná registrace v den závodu na místě je možná jen se souhlasem pořadatele a při splnění podmínek registrace  závodníka u ČHS a platné zdravotní prohlídky.
 . Podrobnější informace pro pořadatele lze najít v link:https://www.horosvaz.cz/res/archive/599/102450.pdf[Manuálu pořadatele pro 3. ligu]
 
-== Typy závodů mládeže pro rok 2026 
+== Typy závodů mládeže pro rok 2027 
 
 . Závody netvoří ucelený seriál závodů a probíhají v následujících disciplínách:
 .. Obtížnost
@@ -65,6 +65,14 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 .. jsou členy projektu sportovních středisek ČHS (SPS)
 .. jsou členy projektu sportovních center mládeže ČHS (SCM, VSCM)
 .. jsou nominováni do výběru reprezentace ČR
+
+. Závodníci, kteří jsou uvedeni na seznamu závodníků s omezením startu v nižších soutěžích, a to s omezením pro 2. a 3. ligu i s omezením jen pro 3. ligu, nemohou být hodnoceni v oficiálních výsledcích závodů 3. ligy v disciplíně, pro kterou se na ně omezení vztahuje. Seznam sestavuje a zveřejňuje Sekce domácích soutěží ČHS na základě Žebříčku závodníků ČHS za předchozí kalendářní rok. Podrobnosti stanoví <<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Prováděcí předpisy ČHS pro závody 2. ligy>>. U závodníků kategorie U11 se uplatní jen omezení pro 3. ligu.
++
+Start omezených závodníků v 3. lize Sekce domácích soutěží důrazně nedoporučuje. Pokud jej pořadatel výjimečně povolí, pak vždy pouze v režimu mimo soutěž. Takový závodník nemůže být v závodě hodnocen ani oceněn.
++
+Sekce domácích soutěží může udělit výjimku (např. návrat po dlouhodobé nemoci) pro závodníka s omezením startu v nižších soutěžích. Žádost musí zpravidla obsahovat lékařskou zprávu a podává se elektronicky emailem na zavody@horosvaz.cz. Sekce domácích soutěží vydá k žádosti o výjimku písemné stanovisko, které bude veřejně dostupné pro členy ČHS.
+// TODO SL2027: podklady a otevřené otázky viz komentáře v provadeci_predpisy_mladez_2_liga.adoc, sekce omezeni-startu.
+// Členové SpS dál nesmí do 3. ligy podle bodu výše, žebříček je nenahrazuje (NAVRH_PRAHU_2027 § 4.8).
 
 . Pro všechny závody platí, že čeští účastníci závodů musí být členy ČHS. Závodníci v 3. lize nemusí mít platnou závodní registraci (licenci).
 
@@ -106,7 +114,7 @@ Stavěč ČHS je absolvent samostatného školení stavěčů ČHS, které poř�
 
 == Průběh závodů a bezpečnost závodů
 
-Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné v propozicích. Bezpečnost závodu musí splňovat příslušné ustanovení <<pravidla_sl.adoc#,Pravidel sportovního lezení ČHS 2026>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimek ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2026>>.
+Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné v propozicích. Bezpečnost závodu musí splňovat příslušné ustanovení <<pravidla_sl.adoc#,Pravidel sportovního lezení ČHS 2027>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimek ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2027>>.
 
 == Vyhlášení výsledků 
 
@@ -120,6 +128,6 @@ Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné 
 . Závody 3. ligy se započítávají do žebříčku ČHS.
 
 == Ostatní 
-. Výši finanční a případně jiné podpory závodů všech typů podporovaných ČHS schvaluje manažer Sekce domácích soutěží ČHS. V případě nedodržení Pravidel sportovního lezení ČHS platných pro rok 2026 či ustanovení prováděcích předpisů na závodech 3. ligy je možné dotaci krátit.
+. Výši finanční a případně jiné podpory závodů všech typů podporovaných ČHS schvaluje manažer Sekce domácích soutěží ČHS. V případě nedodržení Pravidel sportovního lezení ČHS platných pro rok 2027 či ustanovení prováděcích předpisů na závodech 3. ligy je možné dotaci krátit.
 . ČHS si vyhrazuje právo vyslat svého člena komise, který provede kontrolu závodu se záměrem zhodnocení dodržování stanovených pravidel, a to zejména týkajících se bezpečnosti a regulérnosti závodu.
-. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2026>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2026>>, které jsou pro 3. ligu doporučující.
+. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2027>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2027>>, které jsou pro 3. ligu doporučující.
