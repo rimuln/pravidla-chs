@@ -97,7 +97,7 @@ Zdravotní prohlídka bude požadována i po zahraničních závodnících.
 // Podklady: "Omezení závodníků ČHS 2025" (v1.1, 28. 4. 2025, lezeni-repo analyza-prostupnost-lig/data/2025_omezeni_2_liga_*.pdf),
 // přechodné opatření 2026 (Omezeni_startu_2026_podklad.docx), lezeni-repo docs/plan-zebricek-zavodniku-2027.md,
 // analyza-prostupnost-lig/output/NAVRH_PRAHU_2027.md a PRECHOD_KOEFICIENT_2027.md.
-// TODO SL2027: konkrétní prahy, kotvy a případný koeficient pro postupující zatím nejsou rozhodnuté (F0, meeting 14. 12. 2026).
+// TODO SL2027: konkrétní prahy a kotvy zatím nejsou rozhodnuté (F0). Koeficient pro postupující rozhodnut 14. 12. 2026 (bod níže).
 // Text je proto napsaný tak, aby čísla byla jen v seznamu zveřejněném Sekcí domácích soutěží, ne v předpisech.
 
 . Sekce domácích soutěží ČHS sestavuje a zveřejňuje na webu ČHS seznam závodníků s omezením startu v nižších soutěžích (dále jen seznam omezených závodníků). Seznam se sestavuje zvlášť pro obtížnost a pro boulder na základě Žebříčku závodníků ČHS za předchozí kalendářní rok, pro rok 2027 tedy podle žebříčku za rok 2026. Žebříček je včetně metodiky výpočtu dostupný na webu ČHS.
@@ -112,13 +112,12 @@ Zdravotní prohlídka bude požadována i po zahraničních závodnících.
 .. se umístili na 1. až 3. místě v celkovém pořadí seriálu 2. ligy v dané disciplíně – omezení pro 3. ligu.
 // TODO: kotvy podle NAVRH_PRAHU_2027 § 1 a § 5 bod 2 – potvrdit. Bedna na MČR a v celkovém pořadí ČP (pravidla 2026 a, b)
 // podle návrhu samostatně potřeba nejsou, body je pokrývají; rozhodnout, zda je přesto ponechat jako pojistku.
-// TODO: koeficient pro postupující do vyšší kategorie (PRECHOD_KOEFICIENT_2027 § 5, varianta R1a: prvoročák U13–U17
-// má zákaz 2. ligy od 400 b. místo 300 b., pojistka § 6) – rozhodne skupina na meetingu 14. 12. 2026. Případný text:
-// ". U závodníků, kteří v roce 2027 přecházejí do vyšší věkové kategorie, se hraniční hodnota pro omezení pro 2. a 3. ligu
-//  zvyšuje podle koeficientu zveřejněného se seznamem omezených závodníků. Neplatí pro závodníky podle bodu a. ani pro
-//  závodníky, kteří se umístili na 1. až 3. místě v celkovém pořadí ČP nebo na MČR v dané disciplíně."
-. Omezení se nevztahuje na závodníky kategorie U11.
-// TODO: výjimka U11 platí od 21. 2. 2025. Rozšíření na U13 (princip D, případ Debnárová) je nerozhodnuté.
+// Koeficient pro postupující: shoda pracovní skupiny 14. 12. 2026 (lezeni-repo analyza-prostupnost-lig/output/
+// PRECHOD_KOEFICIENT_2027.md, stav a § 11). Při výkonových prazích 300 / 150 b. odpovídá prahům 375 / 187,5 b. pro postupující.
+. U závodníků, kteří v roce 2027 přecházejí do vyšší věkové kategorie U11, U13, U15 nebo U17, se pro určení obou úrovní omezení jejich bodový zisk (Score) násobí koeficientem 0,8. Při přechodu do kategorií U19 a U21 se koeficient neuplatní.
+. Na závodníky kategorie U11 se nevztahuje omezení pro 2. a 3. ligu, uplatní se u nich jen omezení pro 3. ligu.
+// Výjimka U11 platí od 21. 2. 2025 (původně úplná); 14. 12. 2026 zúžena: U11 nemá omezení pro 2. ligu, omezení pro 3. ligu ano.
+// TODO: rozšíření výjimky na U13 (princip D, případ Debnárová) je nerozhodnuté.
 . Seznam omezených závodníků nabývá účinnosti dnem zveřejnění na webu ČHS a nevztahuje se na závody, které proběhly před jeho zveřejněním. Dodržení omezení kontroluje svazový systém předregistrace.
 // TODO lezeni-repo: php-lezeni DuvodOmezeni zná jen POHAR a SPS – doplnit důvod pro žebříček a rozlišení úrovně omezení (2. a 3. liga / jen 3. liga).
 . Omezení závodníci se mohou závodu 2. ligy účastnit v režimu mimo soutěž, a to pouze se souhlasem Organizátora a Pořadatele. Takový závodník nemůže být v závodě hodnocen ani oceněn. Před zveřejněním výsledků bude vyškrtnut z celkového pořadí nebo bude jeho umístění ve výsledkové listině přeškrtnuto.

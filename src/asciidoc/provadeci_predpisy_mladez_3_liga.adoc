@@ -66,7 +66,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 .. jsou členy projektu sportovních center mládeže ČHS (SCM, VSCM)
 .. jsou nominováni do výběru reprezentace ČR
 
-. Závodníci, kteří jsou uvedeni na seznamu závodníků s omezením startu v nižších soutěžích, a to s omezením pro 2. a 3. ligu i s omezením jen pro 3. ligu, nemohou být hodnoceni v oficiálních výsledcích závodů 3. ligy v disciplíně, pro kterou se na ně omezení vztahuje. Seznam sestavuje a zveřejňuje Sekce domácích soutěží ČHS na základě Žebříčku závodníků ČHS za předchozí kalendářní rok. Podrobnosti stanoví <<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Prováděcí předpisy ČHS pro závody 2. ligy>>. Omezení se nevztahuje na závodníky kategorie U11.
+. Závodníci, kteří jsou uvedeni na seznamu závodníků s omezením startu v nižších soutěžích, a to s omezením pro 2. a 3. ligu i s omezením jen pro 3. ligu, nemohou být hodnoceni v oficiálních výsledcích závodů 3. ligy v disciplíně, pro kterou se na ně omezení vztahuje. Seznam sestavuje a zveřejňuje Sekce domácích soutěží ČHS na základě Žebříčku závodníků ČHS za předchozí kalendářní rok. Podrobnosti stanoví <<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Prováděcí předpisy ČHS pro závody 2. ligy>>. U závodníků kategorie U11 se uplatní jen omezení pro 3. ligu.
 +
 Start omezených závodníků v 3. lize Sekce domácích soutěží důrazně nedoporučuje. Pokud jej pořadatel výjimečně povolí, pak vždy pouze v režimu mimo soutěž. Takový závodník nemůže být v závodě hodnocen ani oceněn.
 +
