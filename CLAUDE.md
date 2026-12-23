@@ -83,6 +83,13 @@ pipeline 48/64/77/53 (bodování v `scripts/_bodovani.py`), pak
 `python scripts/85_zebricek_verejny.py --out D:/Pracovni/pravidla-chs/src/asciidoc/zebricek`.
 Odkazy na metodiku a finální dokumenty roku se nastavují v tom skriptu (`METODIKA_URL`, `DOKUMENTY`).
 
+PDF dokumenty ve stejné složce (`metodika_zebricku.pdf`, `zebricek_2026.pdf`, `omezeni_2027.pdf`) jsou v šabloně
+dokumentů ČHS (logo + patička jako formuláře v `src/docs/`) a generují se z veřejné verze, aby seznam omezených
+počítal stejný kód jako stránka:
+`node scripts/86_omezeni_export.js <zebricek/index.html> <zebricek/data.json> data/processed/omezeni_2027_export.json`,
+pak `python scripts/87_zebricek_pdf.py --out D:/Pracovni/pravidla-chs/src/asciidoc/zebricek` (docx → PDF přes MS Word).
+Odkazují na ně index, prováděcí předpisy 2. a 3. ligy a souhrn změn.
+
 ## Formulář protestu (`src/docs/`)
 
 Dvojjazyčný (CZ/EN) formulář **„Podání protestu na závodě ČHS / Appeal Form"** — jedna strana A4, hlavička s logem ČHS. Strukturou vychází z oficiálního IFSC Appeal Form, ale je přizpůsobený pravidlům ČHS (kapitola 9): **Kategorie** a **Skupina** jsou volná textová pole (ČHS má mnoho kategorií, na rozdíl od WC, kde jsou checkboxy), porotu tvoří Hlavní rozhodčí / Delegát ČHS / Hlavní stavěč.

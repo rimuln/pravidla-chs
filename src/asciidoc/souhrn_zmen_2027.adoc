@@ -22,5 +22,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 Na základě pravidel World Climbing pro rok 2026 upraveno rozhodování remízy v Boulderu (<<pravidla_sl.adoc#poradi-po-kazdem-kole-boulder,Pořadí po každém kole>>). V každém kole po zpětném hodnocení rozhoduje nižší celkový počet pokusů na úspěšně dokončených boulderech a poté nižší celkový počet pokusů na zóny. Platí i pro jednokolové závody. Zrušeno zvláštní rozřazování prvních tří míst ve finále podle počtu topů a zón na 1., 2. atd. pokus.
 
 Omezení startu závodníků s vyšší výkonností ve 2. a 3. lize mládeže se opět stanovuje podle Žebříčku závodníků ČHS (<<provadeci_predpisy_mladez_2_liga.adoc#omezeni-startu,Omezení startu závodníků s vyšší výkonností>>). Zavedeny dvě úrovně omezení: pro 2. a 3. ligu a jen pro 3. ligu. Nahrazuje přechodné opatření 2026 podle umístění v ČP a na MČR. Závodníkům, kteří přecházejí do vyšší věkové kategorie U11, U13, U15 nebo U17, se pro obě úrovně omezení bodový zisk násobí koeficientem 0,8; u přechodu do U19 a U21 se koeficient neuplatní. Kategorie U11 nemá omezení pro 2. ligu, jen omezení pro 3. ligu.
-// TODO SL2027: doplnit konkrétní parametry, až budou rozhodnuté.
+
+
+Hraniční hodnoty: omezení pro 2. a 3. ligu od 300 b. TOP 3 Score, omezení pro 3. ligu od 150 b. (pro závodníky přecházející do vyšší kategorie po vynásobení koeficientem 0,8, tj. 375 b. a 187,5 b.). Žebříček 2026 počítá i s 3. ligou; bodování 2. ligy upraveno na 115 b. za vítězství a body do 75. místa, 3. ligy na 70 b. a body do 66. místa. Zveřejněn link:zebricek/index.html[Žebříček závodníků ČHS 2026], link:zebricek/metodika_zebricku.pdf[aktualizovaná metodika] a link:zebricek/omezeni_2027.pdf[seznam omezených závodníků 2027].
 
