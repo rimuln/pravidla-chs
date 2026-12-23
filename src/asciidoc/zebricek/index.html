@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="ai-content-declaration" content="no-train">
+<title>Žebříček závodníků ČHS 2026</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #2c3e50;
+    line-height: 1.5;
+}
+header {
+    background: #3a4f7a;
+    color: white;
+    padding: 16px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+header h1 { margin: 0; font-size: 1.4rem; }
+header .subtitle { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+header a { color: #ffd; }
+
+main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+.notice {
+    background: #fff3cd;
+    border-left: 4px solid #ffa726;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 0.92rem;
+}
+.notice strong { color: #b15a00; }
+
+.filters {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+.filter-grid label {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+.filter-grid select, .filter-grid input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d0d7de;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: white;
+}
+.filter-grid select:focus, .filter-grid input:focus {
+    outline: none;
+    border-color: #3a4f7a;
+    box-shadow: 0 0 0 3px rgba(58, 79, 122, 0.15);
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+.slider-row label { font-size: 0.9rem; font-weight: 600; min-width: 260px; }
+.slider-row + .slider-row { margin-top: 8px; padding-top: 0; border-top: none; }
+.slider-row .val-b { font-family: "Courier New", monospace; color: #666; min-width: 70px; text-align: right; }
+.slider-row .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 640px) {
+    .slider-row { flex-wrap: wrap; }
+    .slider-row label { min-width: 100%; }
+}
+.slider-row input[type="range"] { flex: 1; }
+.btn-prah { padding: 6px 12px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+.btn-prah.active { background: #24292f; color: white; border-color: #24292f; }
+.navrh-info { font-size: 0.82rem; color: #555; margin: 6px 0 0; line-height: 1.45; }
+.kotva { display: inline-block; font-size: 0.72rem; padding: 1px 5px; margin: 1px 2px 1px 0; border-radius: 3px;
+         background: #eef2f7; border: 1px solid #c9d3df; color: #24292f; white-space: nowrap; }
+.kotva.a3 { background: #f7f3e8; border-color: #e0d2a8; }
+.kotva.pod { background: #fff; border: 1px dashed #c0392b; color: #c0392b; }
+.upoz { display: inline-block; font-size: 0.72rem; padding: 1px 5px; margin: 1px 2px 1px 0; border-radius: 3px;
+        background: #f3eefb; border: 1px solid #cdbde8; color: #4a2f7a; white-space: nowrap; }
+.upoz.sps { background: #e8f4ec; border-color: #a8d5b5; color: #1e5a32; }
+.upoz.postup { background: #e7f0fb; border-color: #9cc0e8; color: #1a4a80; }
+.upoz.postup.poj { background: #f3f3f3; border-color: #ccc; color: #555; }
+.po-korekci { display: block; font-size: 0.78rem; color: #1a4a80; white-space: nowrap; }
+.puv-rank { display: block; font-size: 0.75rem; color: #8a97a8; white-space: nowrap; }
+.puv-rank.nahoru { color: #2e7d32; }
+.puv-rank.dolu { color: #c0392b; }
+.metodika-tab { border-collapse: collapse; margin: 6px 0 10px; font-size: 0.85rem; width: auto; }
+.metodika-tab th, .metodika-tab td { border: 1px solid #d0d7de; padding: 3px 10px; text-align: left; }
+.interni-off .interni { display: none !important; }
+.detail .upoz-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; color: #333; }
+.detail .upoz-list li { margin: 3px 0; }
+details.metodika { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.5; color: #333; }
+details.metodika summary { cursor: pointer; font-weight: 600; color: #24292f; }
+details.metodika h4 { margin: 12px 0 4px; font-size: 0.9rem; }
+details.metodika dl { margin: 0; }
+details.metodika dt { font-weight: 600; margin-top: 6px; }
+details.metodika dd { margin: 2px 0 0 16px; }
+details.metodika ul { margin: 2px 0 0 18px; padding: 0; }
+.slider-row .val {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    color: #3a4f7a;
+    min-width: 60px;
+    text-align: right;
+}
+
+.summary {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.summary .stat {
+    text-align: center;
+}
+.summary .stat .value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #3a4f7a;
+}
+.summary .stat .label {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: clip; /* ne hidden: hidden by z tabulky udělal scroll kontejner a sticky hlavička by nefungovala */
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    font-size: 0.9rem;
+}
+thead {
+    background: #3a4f7a;
+    color: white;
+}
+th { padding: 10px 8px; text-align: left; font-weight: 600; }
+thead th { position: sticky; top: 0; z-index: 2; background: #3a4f7a; }
+th.num, td.num { text-align: right; }
+th.center, td.center { text-align: center; }
+td { padding: 8px; border-bottom: 1px solid #eee; }
+tr:nth-child(even) td { background: #fafbfc; }
+tr.omezen td { background: #fdebe5 !important; }
+tr.omezen td:last-child { color: #c0392b; font-weight: bold; }
+tr.omezen3 td { background: #fff5d9 !important; }
+tr.omezen3 td:last-child { color: #a86b00; font-weight: bold; }
+tr:hover td { background: #e8f0fe !important; }
+
+.pct-bar {
+    display: inline-block;
+    width: 60px;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+.pct-bar > div {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50 0%, #ffc107 50%, #f44336 100%);
+    transition: width 0.3s;
+}
+
+footer {
+    margin-top: 32px;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+    border-top: 1px solid #ddd;
+}
+footer a { color: #3a4f7a; }
+
+.no-data {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    color: #999;
+    border-radius: 8px;
+}
+
+.legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 3px; }
+.legend-swatch.omezen, .swatch.omezen { background: #fdebe5; border: 1px solid #c0392b; }
+.legend-swatch.omezen3, .swatch.omezen3 { background: #fff5d9; border: 1px solid #d4a017; }
+.legend-swatch.normal { background: #fafbfc; border: 1px solid #ddd; }
+
+/* ---- rozpad TOP 3 ---- */
+tr.zavodnik { cursor: pointer; }
+.caret { display: inline-block; width: 12px; color: #8a97a8; font-size: 0.8rem; }
+tr.open .caret { color: #3a4f7a; }
+
+.mix {
+    display: flex;
+    height: 7px;
+    width: 90px;
+    margin: 3px 0 2px auto;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #e8eaed;
+}
+.mix > span { height: 100%; }
+.mix-label {
+    font-size: 0.72rem;
+    color: #7b8794;
+    font-weight: normal;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.u-YMCR { background: #1b3a6b; }
+.u-YCP  { background: #3a6fb0; }
+.u-2L   { background: #86b0dd; }
+.u-3L   { background: #c3d6ec; }
+.u-YWCH { background: #8e1b1b; }
+.u-YECH { background: #c0392b; }
+.u-YEC  { background: #e8743b; }
+.u-ECH  { background: #b03a8f; }
+.u-EC   { background: #d071c0; }
+.u-WCH  { background: #6b1b6b; }
+.u-WC   { background: #9b59b6; }
+.u-OG   { background: #3d3d3d; }
+.u-OQ   { background: #5c5c5c; }
+.u-MCR  { background: #1b3a6b; }
+.u-CP   { background: #3a6fb0; }
+.u-none { background: #cfd6de; }
+
+tr.detail-row > td { padding: 0; background: #f2f5fa !important; }
+tr.detail-row td > div.detail { padding: 14px 16px 16px 16px; }
+.detail h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+    color: #3a4f7a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.detail h4 .sub { text-transform: none; letter-spacing: 0; font-weight: normal; color: #6b7785; }
+table.rozpad { box-shadow: none; border-radius: 0; background: transparent; margin-bottom: 6px; }
+table.rozpad td { border-bottom: 1px solid #e3e8ef; padding: 5px 8px; background: transparent !important; }
+table.rozpad tr:hover td { background: #e8f0fe !important; }
+table.rozpad tr.nezapocitano td { color: #93a1b0; }
+table.rozpad td.poradi { width: 28px; color: #8a97a8; font-weight: bold; text-align: center; }
+table.rozpad tr.zapocitano td.poradi { color: #2e7d32; }
+table.rozpad td.body { width: 72px; text-align: right; font-family: "Courier New", monospace; font-weight: bold; }
+table.rozpad td.misto { width: 70px; text-align: right; white-space: nowrap; }
+table.rozpad td.datum { width: 92px; color: #7b8794; white-space: nowrap; }
+table.rozpad td.barva { width: 110px; }
+table.rozpad td.barva > div { height: 8px; border-radius: 3px; min-width: 2px; }
+.uroven-tag {
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: bold;
+    color: white;
+    margin-right: 6px;
+}
+.soucet {
+    font-size: 0.88rem;
+    padding: 6px 8px;
+    background: #e3ebf7;
+    border-radius: 4px;
+    display: inline-block;
+}
+.soucet strong { color: #3a4f7a; }
+.detail .ostatni-hlavicka {
+    margin: 14px 0 6px 0;
+    font-size: 0.82rem;
+    color: #6b7785;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.detail .pozn {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #6b7785;
+}
+
+@media (max-width: 700px) {
+    main { padding: 12px; }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 0.78rem; }
+    th, td { padding: 6px 4px; }
+    .hide-mobile { display: none; }
+}
+.interni { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Žebříček závodníků ČHS 2026</h1>
+<div class="subtitle">
+    Podklad pro omezení startu ve 2. a 3. lize mládeže v roce 2027 · metodika Albrecht et al. ·
+    <a href="../index.html">← Pravidla a prováděcí předpisy</a>
+</div>
+</header>
+
+<main>
+
+<div class="notice">
+Žebříček je spočítaný z výsledků závodů ČHS a mezinárodních závodů za sezónu 2026 podle metodiky žebříčku ČHS
+(bodování 2. a 3. ligy podle modelu platného od sezóny 2026, koeficient 0,8 pro postupující do vyšší kategorie).
+Postup výpočtu je pod odkazem „Jak se žebříček počítá“. <strong>Závazný je seznam omezených závodníků zveřejněný
+Sekcí domácích soutěží ČHS.</strong>
+<ul style="margin: 8px 0 0 24px;">
+<li>Metodika: <a href="https://www.horosvaz.cz/res/archive/558/094749.pdf" target="_blank">ČHS Žebříček (Albrecht et al., v. 31.1.2025)</a></li>
+<li>Seznam omezených závodníků pro rok 2027 zveřejní Sekce domácích soutěží ČHS.</li>
+</ul>
+<p style="margin: 8px 0 0; font-size: 0.85rem;"><strong>Mezinárodní výsledky:</strong> Výsledky mezinárodních závodů jsou převzaté z veřejně dostupného výsledkového servisu World Climbing (dříve IFSC, ifsc.results.info) a převedené na body podle metodiky žebříčku ČHS. Nejde o oficiální výstup World Climbing ani o data poskytnutá na základě dohody s World Climbing; výsledky patří jejich pořadatelům. Převzetí a přiřazení k závodníkům ČHS je ruční a může obsahovat chyby — nesrovnalosti hlaste Sekci domácích soutěží ČHS (zavody@horosvaz.cz).</p>
+</div>
+
+<div class="filters">
+<div class="filter-grid">
+    <div class="interni">
+        <label for="f-season">Sezóna</label>
+        <select id="f-season"><option value="2026">2026 (žebříček pro omezení 2027)</option></select>
+    </div>
+    <div>
+        <label for="f-disc">Disciplína</label>
+        <select id="f-disc">
+            <option value="BOU">Boulder</option>
+            <option value="OBT">Obtížnost</option>
+        </select>
+    </div>
+    <div>
+        <label for="f-kat">Kategorie</label>
+        <select id="f-kat">
+            <option value="U11">U11</option>
+            <option value="U13">U13</option>
+            <option value="U15">U15</option>
+            <option value="U17" selected>U17</option>
+            <option value="U19">U19</option>
+            <option value="U21">U21</option>
+            <option value="DOSP">Dospělí (Muži/Ženy)</option>
+        </select>
+    </div>
+    <div>
+        <label for="f-poh">Pohlaví</label>
+        <select id="f-poh">
+            <option value="M">Chlapci/Muži</option>
+            <option value="Z">Dívky/Ženy</option>
+        </select>
+    </div>
+    <div>
+        <label for="f-search">Vyhledat jméno/klub</label>
+        <input type="text" id="f-search" placeholder="např. Štípek nebo Vertikon" style="width:100%; padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 4px; font-size: 0.95rem;">
+    </div>
+</div>
+
+<div class="slider-row">
+    <label for="f-prah2"><span class="swatch omezen"></span>Omezen z 2. i 3. ligy od<span class="interni"> (% MAX TOP 3):</span></label>
+    <input type="range" id="f-prah2" class="interni" min="0" max="100" step="0.01" value="13.5">
+    <span class="val interni" id="f-prah2-val">13.5 %</span>
+    <span class="val-b" id="f-prah2-b"></span>
+    <button id="f-prah-reset" class="btn-prah interni" data-rezim="chs" title="Oba prahy na hodnotu ČHS 2025 (jeden práh pro 2. i 3. ligu)">ČHS výchozí</button>
+</div>
+<div class="slider-row">
+    <label for="f-prah3"><span class="swatch omezen3"></span>Omezen jen ze 3. ligy od<span class="interni"> (% MAX TOP 3):</span></label>
+    <input type="range" id="f-prah3" class="interni" min="0" max="100" step="0.01" value="13.5">
+    <span class="val interni" id="f-prah3-val">13.5 %</span>
+    <span class="val-b" id="f-prah3-b"></span>
+    <button id="f-prah-skupina" class="btn-prah interni" data-rezim="skupina" title="Datový návrh pro tuto disciplínu × kategorii × pohlaví (sezóny 2023–2026 dohromady)">Návrh – skupina</button>
+    <button id="f-prah-jednotny" class="btn-prah interni" data-rezim="jednotny" title="Jeden bodový práh pro všechny kategorie, převedený na % MAX TOP 3">Návrh – jednotný</button>
+    <button id="f-prah-vykon" class="btn-prah interni" data-rezim="vykon" title="Práh z výkonu: od jakého skóre dítě bere bednu v polovině a více startů 2. / 3. ligy (bodový, pro všechny kategorie)">Návrh – výkon</button>
+</div>
+<div class="slider-row">
+    <label style="min-width: 0;">Korekce pro postupující (prvoročáky v příští sezóně):</label>
+    <button id="f-prah-postup-k" class="btn-prah interni" data-rezim="postup_k"></button><span>koeficient 0,8 (U11–U17)</span>
+    <button id="f-prah-postup" class="btn-prah interni" data-rezim="postup" title="Výkonový práh 300 / 150 b.; prvoročák má práh 2. ligy U13–U17 400 b. (k = 0,75), U19 350 b. Repre a bedna ČP / MČR korekci nemají. Jen sezóny 2025 a 2026.">Návrh – postup (jednotný)</button>
+    <button id="f-prah-postup-kat" class="btn-prah interni" data-rezim="postup_kat" title="Výkonový práh 300 / 150 b.; prvoročák má práh 2. ligy podle kategorie a pohlaví (k z dat 2023–2026). Repre a bedna ČP / MČR korekci nemají. Jen sezóny 2025 a 2026.">Návrh – postup (po kategoriích)</button>
+    <label for="f-razeni-kor" style="min-width: 0; font-weight: 600; cursor: pointer; margin-left: 12px;" title="Seřadí tabulku podle bodů po korekci (prvoročák body × 0,8, ostatní beze změny). Pod pořadím je původní pořadí.">
+        <input type="checkbox" id="f-razeni-kor" checked style="vertical-align: -2px; margin-right: 6px;">Řadit podle bodů po korekci
+    </label>
+</div>
+<div id="navrh-info" class="navrh-info"></div>
+<details class="metodika">
+    <summary>Jak se žebříček počítá (body, Score, omezení, značky)</summary>
+    <div id="metodika-obsah"></div>
+</details>
+
+<div class="slider-row" style="margin-top: 10px;">
+    <label for="f-3l" style="min-width: 0; font-weight: 600; cursor: pointer;">
+        <input type="checkbox" id="f-3l" checked style="vertical-align: -2px; margin-right: 6px;">Započítat výsledky 3. ligy
+    </label>
+    <span id="f-3l-pozn" class="interni" style="font-size: 0.85rem; color: #666;"></span>
+</div>
+<div class="slider-row interni" style="margin-top: 4px;">
+    <label for="f-jen-upoz" style="min-width: 0; font-weight: 600; cursor: pointer;">
+        <input type="checkbox" id="f-jen-upoz" style="vertical-align: -2px; margin-right: 6px;">Jen závodníci s upozorněním
+    </label>
+    <span style="font-size: 0.85rem; color: #666;">kotva, kterou práh nechytí (⚠), nebo štítek upozornění — viz metodika</span>
+    <label for="f-jen-sps" style="min-width: 0; font-weight: 600; cursor: pointer; margin-left: 12px;">
+        <input type="checkbox" id="f-jen-sps" style="vertical-align: -2px; margin-right: 6px;">Jen členové SpS
+    </label>
+</div>
+
+<div class="legend">
+    <span class="legend-item"><span class="legend-swatch omezen"></span> Nad horním prahem — nesmí do 2. ani do 3. ligy</span>
+    <span class="legend-item"><span class="legend-swatch omezen3"></span> Mezi prahy — smí do 2. ligy, ne do 3. ligy</span>
+    <span class="legend-item"><span class="legend-swatch normal"></span> Pod dolním prahem — bez omezení</span>
+    <span class="legend-item interni">↔ Dolní práh nemůže být nad horním (posuvníky se táhnou spolu). ČHS 2025 měla jeden práh pro obě ligy.</span>
+    <span class="legend-item"><span class="kotva">ČP1</span><span class="kotva a3">2L2</span> Kotva = repre (R), bedna MČR, bedna v celkovém pořadí ČP / 2. ligy; <span class="kotva pod">⚠ MČR3</span> = kotva, kterou práh nechytí</span>
+    <span class="legend-item"><span class="upoz">2L bedna 4/5</span> Upozornění z dat (najeď myší nebo rozklikni řádek)</span>
+    <span class="legend-item"><span class="upoz postup">1. rok</span> prvoročák v příští sezóně — body se pro práh 2. ligy násobí koeficientem k, pod skóre je „× k = body po korekci“</span>
+    <span class="legend-item"><span class="upoz sps">SpS</span> člen SpS 2026 (tabulka omezení na webu) — nesmí do 3. ligy</span>
+    <span class="legend-item">💯 Bodů ze TOP 3 nejlepších výsledků za rok</span>
+    <span class="legend-item">🌍 Mezi = mezinárodní starty (IFSC)</span>
+    <span class="legend-item">👆 <strong>Klikni na řádek</strong> — ukáže, ze kterých 3 závodů body jsou</span>
+</div>
+</div>
+
+<div class="summary" id="summary"></div>
+
+<div id="table-container">
+    <div class="no-data">Načítání dat…</div>
+</div>
+
+<footer>
+<p>
+    Data: výsledky závodů ČHS a mezinárodních závodů World Climbing (ifsc.results.info).
+    Stav: <span class="stav-dat"></span>; <span id="stav-ifsc"></span>
+    Generováno: <span id="gen-date"></span>.
+</p>
+<p>Metodika: <a href="https://www.horosvaz.cz/res/archive/558/094749.pdf" target="_blank">ČHS Žebříček (Albrecht et al., v. 31.1.2025)</a>; bodování 2. a 3. ligy od sezóny 2026
+    (2. liga 115 b., 3. liga 70 b.) viz „Jak se žebříček počítá“.</p>
+<p>Výsledky mezinárodních závodů jsou převzaté z veřejně dostupného výsledkového servisu World Climbing (dříve IFSC, ifsc.results.info) a převedené na body podle metodiky žebříčku ČHS. Nejde o oficiální výstup World Climbing ani o data poskytnutá na základě dohody s World Climbing; výsledky patří jejich pořadatelům. Převzetí a přiřazení k závodníkům ČHS je ruční a může obsahovat chyby — nesrovnalosti hlaste Sekci domácích soutěží ČHS (zavody@horosvaz.cz).</p>
+</footer>
+
+</main>
+
+<script>
+let DATA = null;
+/** Veřejná verze (generuje 85_zebricek_verejny.py): jen finální model, bez pojistky a interních návrhů. */
+const VEREJNA = true;
+
+const PRAHY_DEFAULT = {
+    'BOU-U11': 45.0, 'BOU-U13': 45.0, 'BOU-U15': 45.0,
+    'BOU-U17': 13.5, 'BOU-U19': 13.5, 'BOU-U21': 13.5,
+    'OBT-U11': null, 'OBT-U13': 45.0, 'OBT-U15': 45.0,
+    'OBT-U17': 13.5, 'OBT-U19': 13.5, 'OBT-U21': 15.0,
+    'BOU-DOSP': null, 'OBT-DOSP': null,   // dospělí: jen pořadí, omezení startů se jich netýká
+};
+
+const MAX_TOP3 = {
+    'U11': 650, 'U13': 650, 'U15': 650,
+    'U17': 2200, 'U19': 2200, 'U21': 2200, 'DOSP': 2200,
+};
+
+// Úrovně závodů: zkratka pro tabulku + celý název + max. bodů za 1. místo
+const UROVNE = {
+    'YWCH': ['MSJ',  'MS mládeže (Youth World Championships)',      1000, true],
+    'WCH':  ['MS',   'MS dospělých',                                1000, true],
+    'OG':   ['OH',   'Olympijské hry',                              1200, true],
+    'OQ':   ['OQ',   'Olympijská kvalifikace',                       950, true],
+    'WC':   ['SP',   'Světový pohár',                                900, true],
+    'YECH': ['MEJ',  'ME mládeže (Youth European Championships)',    700, true],
+    'ECH':  ['ME',   'ME dospělých',                                 700, true],
+    'YEC':  ['EPJ',  'Evropský pohár mládeže (EYC)',                 500, true],
+    'EC':   ['EP',   'Evropský pohár dospělých',                     500, true],
+    'YMCR': ['MČR',  'Mistrovství ČR mládeže',                       250, false],
+    'YCP':  ['ČP',   'Český pohár mládeže',                          200, false],
+    '2L':   ['2L',   'PETZL 2. liga mládeže',                        100, false],
+    '3L':   ['3L',   '3. liga',                                       40, false],
+    'MCR':  ['MČR',  'Mistrovství ČR dospělých',                     250, false],
+    'CP':   ['ČP',   'Český pohár dospělých',                        200, false],
+};
+function urovenInfo(u) { return UROVNE[u] || [u || '?', u || 'neznámá úroveň', 0, false]; }
+function je3L(x) { const z = DATA.zavody[x[0]]; return !!z && z[3] === '3L'; }
+
+/** Body za vítězství ve 2. a 3. lize: od sezóny 2026 finální model (115 / 70 b.), dřív 100 / 40 b. (_bodovani.py). */
+const bodyLigy = season => +season >= 2026 ? { L2: 115, L2do: 75, L3: 70, L3do: 66 } : { L2: 100, L2do: 80, L3: 40, L3do: 80 };
+
+/**
+ * Řádky žebříčku podle přepínače 3. ligy. Data nesou výsledky 3. ligy v `res` vždy;
+ * vypnuto = uložené hodnoty z xlsx (skript 48) a 3. liga jen jako nezapočtené výsledky,
+ * zapnuto = TOP 3, % a pořadí přepočtené z `res`, plus řádky závodníků jen ze 3. ligy (j3).
+ * `nTop` = kolik prvních položek `res` tvoří TOP 3.
+ */
+function radkyZebricku(rows0, kat, s3L) {
+    if (!s3L) {
+        return rows0.filter(r => !r.j3).map(r => {
+            const res = r.res || [];
+            const bez = res.filter(x => !je3L(x));
+            return { ...r, res: bez.concat(res.filter(je3L)), nTop: Math.min(3, bez.length) };
+        });
+    }
+    const out = rows0.map(r => {
+        const res = r.res || [];
+        const top3 = Math.round(res.slice(0, 3).reduce((a, x) => a + x[2], 0) * 100) / 100;
+        return { ...r, top3, pct_max: top3 / MAX_TOP3[kat] * 100,
+                 n_starts: r.n_starts + (r.n_3L || 0), nTop: Math.min(3, res.length) };
+    });
+    out.sort((a, b) => b.top3 - a.top3);  // stabilní — shody zůstanou v pořadí z xlsx
+    out.forEach((r, i) => { r.rank = i + 1; });
+    return out;
+}
+
+// Aktuálně vykreslené řádky (pro rozbalování detailu)
+let VIEW = [];
+
+const datumCz = iso => { const [r, m, d] = iso.split('-'); return `${+d}. ${+m}. ${r}`; };
+
+function vypisStavDat(s) {
+    if (!s) return;
+    const dom = s.posledni_zavod
+        ? `domácí výsledky do ${datumCz(s.posledni_zavod.datum)} (poslední závod: ${s.posledni_zavod.nazev})`
+        : `snapshot DB ${s.db_snapshot}`;
+    document.querySelectorAll('.stav-dat').forEach(el => { el.textContent = dom; });
+    const ifsc = [s.ifsc_stazeno && `IFSC staženo ${datumCz(s.ifsc_stazeno)}`,
+                  s.posledni_ifsc && `poslední mezinárodní závod ${datumCz(s.posledni_ifsc.datum)}`].filter(Boolean);
+    if (ifsc.length) document.getElementById('stav-ifsc').textContent = ifsc.join(', ') + '.';
+}
+
+async function loadData() {
+    try {
+        const resp = await fetch('data.json');
+        DATA = await resp.json();
+        document.getElementById('gen-date').textContent = DATA.meta.generated_at;
+        vypisStavDat(DATA.meta.stav_dat);
+        applyDefaultPrah();
+        render();
+    } catch (e) {
+        document.getElementById('table-container').innerHTML =
+            '<div class="no-data">Chyba načítání dat: ' + e.message + '. Pravděpodobně chybí soubor <code>data.json</code>.</div>';
+    }
+}
+
+function getKey() {
+    const disc = document.getElementById('f-disc').value;
+    const kat = document.getElementById('f-kat').value;
+    const poh = document.getElementById('f-poh').value;
+    return `${disc}-${kat}-${poh}`;
+}
+
+// 'chs' | 'skupina' | 'jednotny' | 'vykon' | 'postup_k' | 'postup' | 'postup_kat' | 'rucne' (posuvníkem)
+/** Výchozí režim toolu: shoda 14. 12. 2026 (k 0,80) se započtenou 3. ligou. */
+const VYCHOZI_REZIM = 'postup_k';
+let PRAH_REZIM = VYCHOZI_REZIM;
+
+/** Bodový práh → % MAX TOP 3 dané kategorie (zaokrouhleno dolů na 0,01 %). */
+const bodyNaPct = (b, kat) => Math.floor(b / MAX_TOP3[kat] * 10000) / 100;
+
+/**
+ * Korekce pro postupující (PRECHOD_KOEFICIENT_2027): práh 2. ligy v bodech pro prvoročáka.
+ * Základ je výkonový práh (vykon_b); prvoročák má práh základ / k. U11 (do ní se nepostupuje) a U21
+ * (přechod efekt nemá) korekci nemají. Po kategoriích: k z bodů TOP 3, U15 a U17 zvlášť chlapci a dívky.
+ */
+const POSTUP = {
+    postup:     { U13: 400, U15: 400, U17: 400, U19: 350 },
+    postup_kat: { U13: { M: 450, Z: 450 }, U15: { M: 480, Z: 390 }, U17: { M: 430, Z: 330 }, U19: { M: 340, Z: 340 } },
+};
+/** Návrh 14. 12. 2026: koeficient k přímo (práh = základ / k); U19 a U21 bez korekce. */
+const POSTUP_K = { postup_k: { U11: 0.8, U13: 0.8, U15: 0.8, U17: 0.8 } };
+/** Režimy, kde korekce platí i pro práh 3. ligy, a kategorie bez omezení pro 2. ligu (shoda 14. 12. 2026). */
+const KOREKCE_3L = { postup_k: true };
+const BEZ_2L = { postup_k: ['U11'] };
+const POSTUP_NAZEV = { postup_k: 'k 0,80', postup: 'jednotná', postup_kat: 'po kategoriích' };
+const jePostupRezim = rezim => rezim === 'postup_k' || rezim === 'postup' || rezim === 'postup_kat';
+const kText = k => (Math.round(k * 100) / 100).toFixed(2).replace('.', ',');
+/** Kategorie od 2025 (U13 = 11–12 let): prvoročák = mladší ročník v sezóně, pro kterou omezení platí (season + 1). */
+const jePrvorocak = (r, season, kat) => !!r.narozen && +kat.slice(1) - 2 === +season + 1 - r.narozen;
+/** Pojistka: repre a bedna ČP / MČR (kotva A2) korekci nemají. */
+const maPojistku = r => !VEREJNA && (r.kotva || []).some(k => jeKotvaA2(k.split(' ')[0]));
+/** Práh 2. ligy (b.) pro prvoročáka v režimu; null = korekce se tu neuplatní. Sezóny před 2025 měly jiné kategorie. */
+function prahPostupB(rezim, season, kat, poh) {
+    if (!jePostupRezim(rezim) || +season < 2025) return null;
+    if (POSTUP_K[rezim]) {
+        const k = POSTUP_K[rezim][kat];
+        return k === undefined ? null : DATA.meta.prahy_navrh.vykon_b[0] / k;
+    }
+    const v = POSTUP[rezim][kat];
+    return v === undefined ? null : (typeof v === 'number' ? v : v[poh]);
+}
+
+/** Prahy podle režimu: ČHS 2025 (jeden práh pro obě ligy), návrh z kotev (skupina / jednotný), návrh z výkonu. */
+function prahyRezimu(rezim) {
+    const disc = document.getElementById('f-disc').value;
+    const kat = document.getElementById('f-kat').value;
+    const nav = DATA && DATA.meta.prahy_navrh;
+    const sk = nav && nav.skupina[getKey()];
+    if (rezim === 'skupina' && sk && sk[0] !== null) return sk;
+    if (rezim === 'jednotny' && nav) return nav.jednotny_b.map(b => bodyNaPct(b, kat));
+    if (BEZ_2L[rezim] && BEZ_2L[rezim].includes(kat) && nav && nav.vykon_b) return [100, bodyNaPct(nav.vykon_b[1], kat)];
+    if ((rezim === 'vykon' || jePostupRezim(rezim)) && nav && nav.vykon_b) return nav.vykon_b.map(b => bodyNaPct(b, kat));
+    const defaultP = PRAHY_DEFAULT[`${disc}-${kat}`];
+    const v = defaultP === null ? 100 : defaultP;
+    return [v, v];
+}
+
+function applyPrah(rezim) {
+    PRAH_REZIM = rezim;
+    const [p2, p3] = prahyRezimu(rezim);
+    document.getElementById('f-prah2').value = p2;
+    document.getElementById('f-prah3').value = p3;
+    document.querySelectorAll('.btn-prah').forEach(b => b.classList.toggle('active', b.dataset.rezim === rezim));
+}
+
+/** Po změně filtru: zvolený režim pro novou skupinu; ruční prahy jen do změny disciplíny/kategorie (pak výchozí režim). */
+function applyDefaultPrah() {
+    applyPrah(PRAH_REZIM === 'rucne' ? VYCHOZI_REZIM : PRAH_REZIM);
+}
+
+function navrhInfo(season) {
+    const nav = DATA.meta.prahy_navrh;
+    if (!nav) return '';
+    if (VEREJNA) return postupInfo(season).replace(/^<br>/, '');
+    const key = getKey();
+    const kat = document.getElementById('f-kat').value;
+    const f = v => v === null || v === undefined ? '—' : (+v).toFixed(1) + ' %';
+    const sk = nav.skupina[key] || [null, null];
+    const ro = (nav.rok[season] || {})[key] || [null, null];
+    const ju = prahyRezimu('jednotny');
+    const vy = nav.vykon_b ? prahyRezimu('vykon') : null;
+    const vyText = vy ? `<br><strong>Návrh z výkonu</strong> ${nav.vykon_b[0]} / ${nav.vykon_b[1]} b. = <strong>${f(vy[0])} / ${f(vy[1])}</strong>
+        — od tohoto skóre dítě bere bednu v polovině a více startů 2. / 3. ligy (sezóny 2023–2026, všechny kategorie).
+        Kotva pod prahem má ⚠ — návrh ji omezuje i tak.` : '';
+    return `<strong>Návrh z kotev</strong> (repre / bedna MČR / bedna v celkovém pořadí ČP → nesmí do 2. ani 3. ligy;
+        bedna v celkovém pořadí 2. ligy → nesmí do 3.) · skupina 2023–2026 <strong>${f(sk[0])} / ${f(sk[1])}</strong> ·
+        jen sezóna ${season}: ${f(ro[0])} / ${f(ro[1])} ·
+        jednotný ${Math.round(nav.jednotny_b[0])} / ${Math.round(nav.jednotny_b[1])} b. = ${f(ju[0])} / ${f(ju[1])} (MAX ${MAX_TOP3[kat]} b.)${vyText}${postupInfo(season)}`;
+}
+
+/** Řádek do panelu návrhu pro režim korekce pro postupující. */
+function postupInfo(season) {
+    if (!jePostupRezim(PRAH_REZIM) || !DATA.meta.prahy_navrh.vykon_b) return '';
+    const kat = document.getElementById('f-kat').value;
+    const poh = document.getElementById('f-poh').value;
+    const zakl = DATA.meta.prahy_navrh.vykon_b;
+    const p = prahPostupB(PRAH_REZIM, season, kat, poh);
+    const odkaz = `<a href="../PRECHOD_KOEFICIENT_2027.html" target="_blank">podklad</a>`;
+    let co;
+    if (+season < 2025) co = `korekce jen pro sezóny 2025 a 2026: dřív platily jiné kategorie (U10–U20) a prvoročáky z ročníku nelze určit stejně. Platí jen výkonový práh.`;
+    else if (p === null) co = kat === 'U11' ? 'do U11 se nepostupuje, korekce se tu neuplatní.'
+        : (PRAH_REZIM === 'postup_k' && kat === 'U19' ? 'v tomto návrhu se korekce pro U19 a U21 nepoužívá.' : 'přechod do U21 efekt nemá, korekce se tu neuplatní.');
+    else co = `prvoročák ${kat} v sezóně ${+season + 1} (ročník ${+season + 1 - (+kat.slice(1) - 2)}, štítek <span class="upoz postup">1. rok</span>)
+        má body pro práh 2. ligy vynásobené <strong>k = ${kText(zakl[0] / p)}</strong> (pod skóre „× k = …“), tj. práh 2. ligy
+        <strong>${Math.round(p)} b.</strong> místo ${zakl[0]} b.; ${KOREKCE_3L[PRAH_REZIM]
+            ? `korekce platí i pro práh 3. ligy: prvoročák od <strong>${String(Math.round(zakl[1] / (zakl[0] / p) * 10) / 10).replace('.', ',')} b.</strong> místo ${zakl[1]} b.`
+            : `práh 3. ligy ${zakl[1]} b. platí pro všechny bez korekce.`}${(BEZ_2L[PRAH_REZIM] || []).includes(kat)
+            ? ` <strong>${kat}: omezení pro 2. ligu se neuplatní</strong>, jen omezení pro 3. ligu.` : ''}
+        ${VEREJNA ? '' : 'Pojistka: repre a bedna ČP / MČR korekci nemají (<span class="upoz postup poj">1. rok · pojistka</span>).'}`;
+    return `<br><strong>Korekce pro postupující — ${POSTUP_NAZEV[PRAH_REZIM]}</strong>
+        (${VEREJNA ? 'hraniční hodnoty' : 'výkonový práh'} ${zakl[0]} / ${zakl[1]} b.): ${co}${VEREJNA ? '' : ` Podrobně: ${odkaz}.`}`;
+}
+
+const jeKotvaA2 = kod => kod === 'R' || kod.startsWith('MČR') || kod.startsWith('ČP');
+/** Kotva „pod prahem": A2 (repre/MČR/ČP) mimo horní pásmo, A3 (2L) bez omezení. */
+const kotvaPod = (kod, p) => jeKotvaA2(kod) ? p !== 2 : p === 0;
+
+/** Upozornění z dat (skript 75): [kód, štítek, vysvětlení]; nezávislá na prahu. */
+function upozHtml(r) {
+    return (r.upoz || []).map(u => `<span class="upoz${u[0] === 'SPS' ? ' sps' : ''}" title="${u[2]}">${u[1]}</span>`).join('');
+}
+
+// SpS je informace, ne upozornění: do filtru „s upozorněním“ se nepočítá (má vlastní filtr)
+const jeSps = r => (r.upoz || []).some(u => u[0] === 'SPS');
+const maUpozorneni = (r, p) => (r.upoz || []).some(u => u[0] !== 'SPS') || (r.kotva || []).some(k => kotvaPod(k.split(' ')[0], p));
+
+/** Metodika veřejné verze: jen finální model pro omezení 2027. */
+function metodikaVerejnaHtml() {
+    const v = DATA.meta.prahy_navrh.vykon_b;
+    const k = POSTUP_K.postup_k.U13;
+    const cz = x => String(Math.round(x * 10) / 10).replace('.', ',');
+    return `
+    <h4>K čemu žebříček slouží</h4>
+    <p>Žebříček závodníků ČHS za sezónu 2026 je podkladem pro seznam závodníků s omezením startu v nižších soutěžích
+        pro rok 2027 (Prováděcí předpisy pro závody mládeže v 2. lize, kapitola Omezení startu závodníků s vyšší výkonností).
+        Sestavuje se zvlášť pro boulder a obtížnost; věková kategorie se určuje podle ročníku narození pro rok 2027.</p>
+    <h4>Body za závod</h4>
+    <p>Za umístění v každém závodě dostane závodník body podle úrovně závodu. Body klesají s umístěním po logaritmické křivce
+        (body = max − (max − min) · ln(místo) / ln 80) od maxima za vítězství k minimu na 80. místě:</p>
+    <table class="metodika-tab">
+        <tr><th>Úroveň</th><th>za vítězství</th><th>na 80. místě</th></tr>
+        <tr><td>Mistrovství světa mládeže</td><td>1000</td><td>250</td></tr>
+        <tr><td>Mistrovství Evropy mládeže</td><td>700</td><td>250</td></tr>
+        <tr><td>Evropský pohár mládeže</td><td>500</td><td>200</td></tr>
+        <tr><td>Mistrovství ČR</td><td>250</td><td>1</td></tr>
+        <tr><td>Český pohár</td><td>200</td><td>1</td></tr>
+        <tr><td>2. liga</td><td>115</td><td>body do 75. místa</td></tr>
+        <tr><td>3. liga (u dospělých rankingové závody)</td><td>70</td><td>body do 66. místa</td></tr>
+    </table>
+    <p>Dospělí: OH 1200 (600), MS 1000 (500), kvalifikace OH 950 (450), SP 900 (250), ME 700 (250), EP 500 (200), MČR 250 (1),
+        ČP 200 (1), 3. liga 70 b.</p>
+    <h4>Score a % MAX TOP 3</h4>
+    <p><strong>Score</strong> = součet tří nejlépe bodovaných výsledků sezóny v disciplíně (TOP 3). <strong>% MAX TOP 3</strong>
+        = Score / největší možný součet tří závodů v kategorii (U11–U15 ${MAX_TOP3.U11} b., U17–U21 ${MAX_TOP3.U17} b.,
+        dospělí ${MAX_TOP3.DOSP} b.; u starších kategorií je maximum dané mezinárodními závody). Přepínač „Započítat výsledky
+        3. ligy“ ukáže žebříček s výsledky 3. ligy i bez nich.</p>
+    <h4>Omezení pro rok 2027</h4>
+    <ul>
+        <li><strong>Omezení pro 2. a 3. ligu</strong> (červeně) od Score ${v[0]} b., <strong>omezení pro 3. ligu</strong> (žlutě)
+            od ${v[1]} b.</li>
+        <li>Závodníkům, kteří v roce 2027 přecházejí do vyšší kategorie U11, U13, U15 nebo U17 (štítek
+            <span class="upoz postup">1. rok</span>), se Score pro obě úrovně násobí koeficientem ${cz(k)}; omezení tedy mají
+            od ${cz(v[0] / k)} b., resp. ${cz(v[1] / k)} b. Při přechodu do U19 a U21 se koeficient neuplatní.</li>
+        <li>Kategorie U11 nemá omezení pro 2. ligu, jen omezení pro 3. ligu.</li>
+        <li>Bez ohledu na body jsou omezení závodníci se startem na mezinárodním závodě World Climbing nebo World Climbing Europe
+            (omezení pro 2. a 3. ligu) a závodníci na 1.–3. místě celkového pořadí 2. ligy (omezení pro 3. ligu). Závazný je
+            seznam omezených závodníků zveřejněný Sekcí domácích soutěží.</li>
+        <li>Dospělých se omezení startů netýká, jejich žebříček je jen pořadí.</li>
+    </ul>
+    <h4>Značky v tabulce</h4>
+    <ul>
+        <li><span class="kotva">ČP1</span> repre (R), bedna na MČR, bedna v celkovém pořadí ČP / 2. ligy.</li>
+        <li><span class="upoz">2L bedna 4/5</span> upozornění z dat (najeď myší nebo rozklikni řádek).</li>
+        <li>Kliknutím na řádek se ukáže, ze kterých závodů Score je.</li>
+    </ul>`;
+}
+
+
+function kotvaHtml(r, p) {
+    if (!r.kotva || !r.kotva.length) return '';
+    return r.kotva.map(k => {
+        const kod = k.split(' ')[0];
+        const a2 = jeKotvaA2(kod);
+        const pod = kotvaPod(kod, p);
+        const titul = kod === 'R' ? 'mezinárodní start v disciplíně' : (kod.startsWith('MČR') ? kod.slice(3) + '. místo na MČR'
+            : (kod.startsWith('ČP') ? kod.slice(2) + '. v celkovém pořadí ČP'
+            : kod.slice(2) + '. v celkovém pořadí 2. ligy' + (['U19', 'U21'].includes(document.getElementById('f-kat').value)
+                ? ' U21 (2. liga nemá U19 — U19 a U21 v jednom pořadí)' : '')));
+        const pozn = k.includes('(') ? ' — malé pole: ' + k.slice(k.indexOf('(') + 1, -1) : '';
+        return `<span class="kotva${a2 ? '' : ' a3'}${pod ? ' pod' : ''}" title="${titul}${pozn}${pod ? ' — práh ji nechytí' : ''}">${pod ? '⚠ ' : ''}${kod}${pozn ? '*' : ''}</span>`;
+    }).join('');
+}
+
+/** Dolní práh (3. liga) nesmí být nad horním (2. liga) — tažený posuvník strhne druhý. */
+function syncPrahy(tazeny) {
+    const s2 = document.getElementById('f-prah2');
+    const s3 = document.getElementById('f-prah3');
+    if (parseFloat(s3.value) > parseFloat(s2.value)) {
+        if (tazeny === 'f-prah3') s2.value = s3.value; else s3.value = s2.value;
+    }
+}
+
+/** Posuvník na doraz = práh vypnutý (jinak by 100 % = plné skóre bylo omezené vždy). */
+const prahAktivni = prah => prah < 100;
+
+function prahText(prah, defaultP, maxTop3) {
+    if (defaultP === null && !prahAktivni(prah)) return ['— (není zaveden)', ''];
+    if (!prahAktivni(prah)) return ['— (vypnuto)', ''];
+    const t = Math.abs(prah * 10 - Math.round(prah * 10)) > 1e-6 ? prah.toFixed(2) : prah.toFixed(1);
+    return [t + ' %', (VEREJNA ? '' : '= ') + Math.round(prah * maxTop3 / 100) + ' b.'];
+}
+
+function czDatum(iso) {
+    if (!iso) return '';
+    const p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return `${parseInt(p[2], 10)}. ${parseInt(p[1], 10)}. ${p[0]}`;
+}
+
+/** Miniaturní skládaný pruh: podíl jednotlivých 3 započtených závodů na TOP 3 score. */
+function mixBar(res) {
+    if (!res || res.length === 0) return '';
+    const top = res.slice(0, 3);
+    const sum = top.reduce((a, x) => a + x[2], 0);
+    if (sum <= 0) return '';
+    const segs = top.map(x => {
+        const z = DATA.zavody[x[0]];
+        const u = z ? z[3] : null;
+        const i = urovenInfo(u);
+        const w = (x[2] / sum * 100).toFixed(1);
+        return `<span class="u-${u || 'none'}" style="width:${w}%" title="${i[1]} — ${x[1]}. místo, ${x[2].toFixed(2)} b."></span>`;
+    }).join('');
+    return `<div class="mix">${segs}</div>`;
+}
+
+/** Textový souhrn typu „MČR·ČP·ČP" — z čeho se TOP 3 skládá. */
+function mixLabel(res) {
+    if (!res || res.length === 0) return '';
+    return `<div class="mix-label">${res.slice(0, 3).map(x => {
+        const z = DATA.zavody[x[0]];
+        return urovenInfo(z ? z[3] : null)[0];
+    }).join('·')}</div>`;
+}
+
+/** Rozbalený panel: které závody tvoří TOP 3 a co zbylo pod čarou. */
+function detailPanel(r, season, kat) {
+    const res = r.res || [];
+    if (res.length === 0) {
+        return '<div class="detail">Pro tohoto závodníka nejsou k dispozici jednotlivé výsledky.</div>';
+    }
+    const maxScore = res[0][2] || 1;
+    const maxTop3 = MAX_TOP3[kat];
+
+    const nTop = r.nTop ?? 3;
+    const radek = (x, i) => {
+        const z = DATA.zavody[x[0]] || ['neznámý závod', '', '', null];
+        const info = urovenInfo(z[3]);
+        const zapocteno = i < nTop;
+        const misto = z[1] ? `, ${z[1]}` : '';
+        return `<tr class="${zapocteno ? 'zapocitano' : 'nezapocitano'}">
+            <td class="poradi">${zapocteno ? '✔' : (i + 1)}</td>
+            <td class="body">${x[2].toFixed(2)}</td>
+            <td class="barva"><div class="u-${z[3] || 'none'}" style="width:${Math.max(2, x[2] / maxScore * 100)}%; opacity:${zapocteno ? 1 : 0.45}"></div></td>
+            <td class="misto">${x[1]}. místo</td>
+            <td><span class="uroven-tag u-${z[3] || 'none'}" title="${info[1]}">${info[0]}</span>${z[0]}${misto}</td>
+            <td class="datum">${czDatum(z[2])}</td>
+        </tr>`;
+    };
+
+    const top = res.slice(0, nTop);
+    const zbytek = res.slice(nTop);
+    const nMezi = top.filter(x => { const z = DATA.zavody[x[0]]; return z && urovenInfo(z[3])[3]; }).length;
+
+    let html = `<div class="detail">
+        <h4>Z čeho je TOP 3 score <span class="sub">— ${r.prijmeni} ${r.krestni}, sezóna ${season}</span></h4>
+        <table class="rozpad">${top.map(radek).join('')}</table>
+        <div class="soucet">
+            Součet: <strong>${r.top3.toFixed(2)} b.</strong> z maxima ${maxTop3} b.
+            = <strong>${r.pct_max.toFixed(1)} %</strong> MAX TOP 3
+            &nbsp;·&nbsp; z toho mezinárodní závody: <strong>${nMezi}</strong> ze 3
+        </div>`;
+
+    if (zbytek.length > 0) {
+        html += `<div class="ostatni-hlavicka">Další výsledky sezóny (do žebříčku se nepočítají) — ${zbytek.length}</div>
+            <table class="rozpad">${zbytek.map((x, i) => radek(x, i + nTop)).join('')}</table>`;
+        if (zbytek.some(je3L) && !document.getElementById('f-3l').checked) {
+            html += `<div class="pozn">Výsledky 3. ligy se nezapočítávají — zapni přepínač „Započítat výsledky 3. ligy".</div>`;
+        }
+    } else {
+        html += `<div class="pozn">Žádné další bodované starty v sezóně — TOP 3 je celá sezóna.</div>`;
+    }
+
+    if (r.upoz && r.upoz.length) {
+        html += `<ul class="upoz-list">${r.upoz.map(u => `<li><span class="upoz${u[0] === 'SPS' ? ' sps' : ''}">${u[1]}</span> ${u[2]}</li>`).join('')}</ul>`;
+    }
+
+    if (nMezi === 0 && maxTop3 === 2200) {
+        html += `<div class="pozn">⚠ Celé skóre pochází z domácích závodů. Strop domácí sezóny je
+            MČR 250 + 2×ČP 200 = <strong>650 b.</strong>, tedy nejvýše <strong>29,5 %</strong> z MAX TOP 3 (2200 b.),
+            protože maximum je definované mezinárodně (MSJ 1000 + MEJ 700 + EPJ 500).</div>`;
+    }
+    html += '</div>';
+    return html;
+}
+
+function toggleDetail(tr, idx) {
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains('detail-row')) {
+        next.remove();
+        tr.classList.remove('open');
+        tr.querySelector('.caret').textContent = '▸';
+        return;
+    }
+    document.querySelectorAll('tr.detail-row').forEach(e => e.remove());
+    document.querySelectorAll('tr.zavodnik.open').forEach(e => {
+        e.classList.remove('open');
+        e.querySelector('.caret').textContent = '▸';
+    });
+    const season = document.getElementById('f-season').value;
+    const kat = document.getElementById('f-kat').value;
+    const dr = document.createElement('tr');
+    dr.className = 'detail-row';
+    dr.innerHTML = `<td colspan="15">${detailPanel(VIEW[idx], season, kat)}</td>`;
+    tr.after(dr);
+    tr.classList.add('open');
+    tr.querySelector('.caret').textContent = '▾';
+}
+
+function klubLabel(idoddil) {
+    if (!idoddil) return '';
+    const name = DATA.kluby[String(idoddil)];
+    return name ? `${name} (${idoddil})` : `${idoddil}`;
+}
+
+function render() {
+    const season = document.getElementById('f-season').value;
+    const key = getKey();
+    const disc = document.getElementById('f-disc').value;
+    const kat = document.getElementById('f-kat').value;
+    const poh = document.getElementById('f-poh').value;
+    const search = document.getElementById('f-search').value.trim().toLowerCase();
+    const prah2 = parseFloat(document.getElementById('f-prah2').value);
+    const prah3 = parseFloat(document.getElementById('f-prah3').value);
+    const defaultP = PRAHY_DEFAULT[`${disc}-${kat}`];
+    const maxTop3 = MAX_TOP3[kat];
+    // korekce pro postupující: prvoročák bez pojistky má vyšší práh 2. ligy
+    const pPostB = prahPostupB(PRAH_REZIM, season, kat, poh);
+    const pPost = pPostB === null ? null : bodyNaPct(pPostB, kat);
+    const kPost = pPostB === null ? null : DATA.meta.prahy_navrh.vykon_b[0] / pPostB;
+    const pPost3B = pPostB !== null && KOREKCE_3L[PRAH_REZIM] ? DATA.meta.prahy_navrh.vykon_b[1] / kPost : null;
+    const prvo = r => pPost !== null && jePrvorocak(r, season, kat);
+    const korigovan = r => prvo(r) && !maPojistku(r);
+    for (const [id, p] of [['f-prah2', prah2], ['f-prah3', prah3]]) {
+        const [pct, b] = prahText(p, defaultP, maxTop3);
+        document.getElementById(id + '-val').textContent = pct;
+        document.getElementById(id + '-b').textContent = (VEREJNA && !prahAktivni(p) ? 'neuplatní se' : b) + (id === 'f-prah2' && pPost !== null && prahAktivni(p) ? ` · prvoročák ${Math.round(pPostB)} b. (k ${kText(kPost)})` : '')
+            + (id === 'f-prah3' && pPost3B !== null && prahAktivni(p) ? ` · prvoročák ${String(Math.round(pPost3B * 10) / 10).replace('.', ',')} b. (k ${kText(kPost)})` : '');
+    }
+    // 2 = nesmí do 2. ani 3. ligy, 3 = jen ne do 3. ligy, 0 = bez omezení
+    const jeDosp = kat === 'DOSP';
+    // prvoročák s korekcí: přesné body (TOP 3 ≥ práh / k, tj. body × k ≥ práh), ne % zaokrouhlené na 0,01
+    const nad2r = r => r.pct_max >= prah2 && (!korigovan(r) || r.top3 >= pPostB - 1e-9);
+    const nad3r = r => r.pct_max >= prah3 && (pPost3B === null || !korigovan(r) || r.top3 >= pPost3B - 1e-9);
+    const pasmo = r => jeDosp ? 0
+        : (prahAktivni(prah2) && nad2r(r) ? 2 : (prahAktivni(prah3) && nad3r(r) ? 3 : 0));
+    const postupTag = r => !prvo(r) ? '' : (maPojistku(r)
+        ? `<span class="upoz postup poj" title="Prvoročák ${kat} v sezóně ${+season + 1}; repre nebo bedna ČP / MČR → korekce se neuplatní (pojistka), práh 2. ligy zůstává ${Math.round(prah2 * maxTop3 / 100)} b.">1. rok · pojistka</span>`
+        : `<span class="upoz postup" title="Prvoročák ${kat} v sezóně ${+season + 1}: body × ${kText(kPost)} = ${(r.top3 * kPost).toFixed(2)} b.; práh 2. ligy ${Math.round(pPostB)} b. místo ${Math.round(prah2 * maxTop3 / 100)} b.">1. rok</span>`);
+    const poKorekci = r => !korigovan(r) ? ''
+        : `<span class="po-korekci" title="Body po korekci pro postupující (porovnávají se s prahem 2. ligy ${DATA.meta.prahy_navrh.vykon_b[0]} b.${pPost3B !== null ? ` a 3. ligy ${DATA.meta.prahy_navrh.vykon_b[1]} b.` : ''})">× ${kText(kPost)} = ${(r.top3 * kPost).toFixed(2)}</span>`;
+
+    const s3L = document.getElementById('f-3l').checked;
+    const rows = radkyZebricku(DATA.zebricek[season]?.[key] || [], kat, s3L);
+    const bl = bodyLigy(season);
+    document.getElementById('f-3l-pozn').textContent = `metodika ji boduje (1. místo = ${bl.L3} b., logaritmicky, body do ${bl.L3do}. místa)`
+        + (+season >= 2026 ? ' · finální model 2026' : ', žebříček ČHS 2025 ji nepočítal') + ' · 3. liga existuje od sezóny 2025';
+    if (rows.length === 0) {
+        document.getElementById('table-container').innerHTML =
+            `<div class="no-data">Žádná data pro <strong>${disc} ${kat} ${poh}</strong> v sezóně ${season}.</div>`;
+        document.getElementById('summary').innerHTML = '';
+        return;
+    }
+
+    const metodika = document.getElementById('metodika-obsah');
+    if (!metodika.innerHTML) metodika.innerHTML = VEREJNA ? metodikaVerejnaHtml() : metodikaHtml();
+
+    const jenUpoz = document.getElementById('f-jen-upoz').checked;
+    const jenSps = document.getElementById('f-jen-sps').checked;
+    // body po korekci a pořadí podle nich (počítá se ze všech řádků, filtr ho nemění)
+    const bodyKor = r => korigovan(r) ? r.top3 * kPost : r.top3;
+    const razeniKor = pPost !== null && document.getElementById('f-razeni-kor').checked;
+    const rankKor = new Map();
+    if (razeniKor) [...rows].sort((a, b) => bodyKor(b) - bodyKor(a) || a.rank - b.rank).forEach((r, i) => rankKor.set(r, i + 1));
+    const rankHtml = r => {
+        if (!razeniKor) return r.rank;
+        const n = rankKor.get(r), d = r.rank - n;
+        const puv = d === 0 ? '' : `<span class="puv-rank ${d > 0 ? 'nahoru' : 'dolu'}" title="Původní pořadí podle bodů TOP 3 bez korekce">(${r.rank}.) ${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>`;
+        return `${n}${puv}`;
+    };
+    const filtered = rows.filter(r => {
+        if (jenUpoz && !maUpozorneni(r, pasmo(r))) return false;
+        if (jenSps && !jeSps(r)) return false;
+        if (!search) return true;
+        const full = `${r.prijmeni} ${r.krestni}`.toLowerCase();
+        const klub = klubLabel(r.idoddil).toLowerCase();
+        return full.includes(search) || klub.includes(search);
+    });
+    if (razeniKor) filtered.sort((a, b) => rankKor.get(a) - rankKor.get(b));
+
+    const totalCelkem = rows.length;
+    const n2 = rows.filter(r => pasmo(r) === 2).length;
+    const n3 = rows.filter(r => pasmo(r) === 3).length;
+    const nPod = rows.filter(r => (r.kotva || []).some(k => kotvaPod(k.split(' ')[0], pasmo(r)))).length;
+    const nad2 = r => prahAktivni(prah2) && r.pct_max >= prah2;
+    const nUvol = rows.filter(r => korigovan(r) && nad2(r) && pasmo(r) !== 2).length;
+    const nPoj = rows.filter(r => prvo(r) && maPojistku(r) && nad2(r) && r.top3 < pPostB - 1e-9).length;
+    const nUvol3 = pPost3B === null ? 0 : rows.filter(r => korigovan(r) && prahAktivni(prah3) && r.pct_max >= prah3 && pasmo(r) === 0).length;
+    const postupStat = pPost === null ? '' : (!prahAktivni(prah2) ? '' : `
+        <div class="stat"><div class="value" style="color:#1a4a80">${nUvol}</div><div class="label">Prvoročáci uvolnění do 2. ligy korekcí (${Math.round(prah2 * maxTop3 / 100)}–${Math.round(pPostB)} b.)</div></div>
+        ${VEREJNA ? '' : `<div class="stat"><div class="value">${nPoj}</div><div class="label">Korekci by měli, drží je pojistka (repre / bedna ČP, MČR)</div></div>`}`) + (pPost3B === null ? '' : `
+        <div class="stat"><div class="value" style="color:#1a4a80">${nUvol3}</div><div class="label">Prvoročáci uvolnění do 3. ligy korekcí (${Math.round(prah3 * maxTop3 / 100)}–${String(Math.round(pPost3B * 10) / 10).replace('.', ',')} b.)</div></div>`);
+    document.getElementById('navrh-info').innerHTML = navrhInfo(season);
+    const pct = n => (n / totalCelkem * 100).toFixed(1) + ' %';
+
+    // Summary
+    document.getElementById('summary').innerHTML = jeDosp ? `
+        <div class="stat"><div class="value">${totalCelkem}</div><div class="label">Celkem v žebříčku dospělých</div></div>
+        <div class="stat"><div class="value">${rows.filter(r => r.n_mezi).length}</div><div class="label">S mezinárodním startem</div></div>
+        <div class="stat"><div class="value">${rows.filter(r => r.narozen && r.narozen > +season - 20).length}</div><div class="label">Z toho U19/U21</div></div>
+        <div class="stat"><div class="value">${maxTop3}</div><div class="label">MAX TOP 3 (b.)</div></div>
+    ` : `
+        <div class="stat"><div class="value">${totalCelkem}</div><div class="label">Celkem v žebříčku</div></div>
+        <div class="stat"><div class="value" style="color:#c0392b">${n2}</div><div class="label">Ne do 2. ani 3. ligy (${pct(n2)})</div></div>
+        <div class="stat"><div class="value" style="color:#a86b00">${n3}</div><div class="label">Jen ne do 3. ligy (${pct(n3)})</div></div>
+        <div class="stat"><div class="value">${n2 + n3}</div><div class="label">Celkem ne do 3. ligy (${pct(n2 + n3)})</div></div>
+        ${VEREJNA ? '' : `<div class="stat"><div class="value" style="color:${nPod ? '#c0392b' : '#2e7d32'}">${nPod}</div><div class="label">Kotvy, které práh nechytí</div></div>`}${postupStat}
+        <div class="stat"><div class="value">${maxTop3}</div><div class="label">MAX TOP 3 (b.)</div></div>
+    `;
+
+    // Table
+    VIEW = filtered;
+    const rowsHtml = filtered.map((r, i) => {
+        const p = pasmo(r);
+        const pctBar = `<div class="pct-bar"><div style="width:${Math.min(r.pct_max, 100)}%"></div></div>`;
+        return `<tr class="zavodnik ${p === 2 ? 'omezen' : (p === 3 ? 'omezen3' : '')}" data-idx="${i}">
+            <td class="num">${rankHtml(r)}</td>
+            <td><span class="caret">▸</span> ${r.prijmeni} ${r.krestni}</td>
+            <td class="center">${r.narozen || '—'}</td>
+            <td class="hide-mobile">${klubLabel(r.idoddil)}</td>
+            <td class="center hide-mobile">${r.kraj || '—'}</td>
+            <td class="num"><strong>${r.top3.toFixed(2)}</strong>${poKorekci(r)}${mixBar(r.res.slice(0, r.nTop))}${mixLabel(r.res.slice(0, r.nTop))}</td>
+            <td class="num">${pctBar}<strong>${r.pct_max.toFixed(1)} %</strong></td>
+            <td class="num hide-mobile">${r.n_starts}</td>
+            <td class="num hide-mobile">${r.n_3L || ''}</td>
+            ${jeDosp ? '' : `<td class="num hide-mobile">${r.n_2L || ''}</td>`}
+            <td class="num hide-mobile">${r.n_YCP || ''}</td>
+            <td class="num hide-mobile">${r.n_YMCR || ''}</td>
+            <td class="num hide-mobile">${r.n_mezi || ''}</td>
+            <td class="hide-mobile">${postupTag(r)}${kotvaHtml(r, p)}${upozHtml(r)}</td>
+            <td class="center">${p === 2 ? '✗ 2. + 3. liga' : (p === 3 ? '✗ 3. liga' : '')}</td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('table-container').innerHTML = `
+        <table>
+        <thead>
+            <tr>
+                <th class="num">#</th>
+                <th>Závodník</th>
+                <th class="center">Roč.</th>
+                <th class="hide-mobile">Klub</th>
+                <th class="center hide-mobile">Kraj</th>
+                <th class="num" title="Součet 3 nejlepších bodovaných výsledků sezóny. Pruh pod číslem ukazuje, ze kterých závodů body jsou.">TOP 3 Score</th>
+                <th class="num">% MAX TOP 3</th>
+                <th class="num hide-mobile" title="Celkem startů v sezóně">Startů</th>
+                <th class="num hide-mobile" title="Starty ve 3. lize${jeDosp ? ' = rankingové závody dospělých' : ''} (body jen s přepínačem)">3L</th>
+                ${jeDosp ? '' : '<th class="num hide-mobile" title="PETZL 2. liga">2L</th>'}
+                <th class="num hide-mobile" title="Český pohár ${jeDosp ? 'dospělých' : 'mládeže'}">ČP</th>
+                <th class="num hide-mobile" title="Mistrovství ČR ${jeDosp ? 'dospělých' : 'mládeže'}">MČR</th>
+                <th class="num hide-mobile" title="Mezinárodní starty (IFSC: EYC, YECH, YWCH, WC, EC)">Mezi</th>
+                <th class="hide-mobile" title="R = mezinárodní start v disciplíně, MČR1–3, ČP1–3 / 2L1–3 = bedna v celkovém pořadí seriálu. * = malé pole (méně než 8). Fialové štítky = upozornění z dat, viz metodika.">Kotva · upozornění</th>
+                <th class="center" title="Ze které ligy je závodník omezen">Omezen z</th>
+            </tr>
+        </thead>
+        <tbody>${rowsHtml || '<tr><td colspan="${jeDosp ? 14 : 15}" style="text-align:center;color:#999;padding:20px;">Žádné výsledky pro daný filtr.</td></tr>'}</tbody>
+        </table>
+    `;
+
+    document.querySelectorAll('tr.zavodnik').forEach(tr => {
+        tr.addEventListener('click', () => toggleDetail(tr, parseInt(tr.dataset.idx, 10)));
+    });
+}
+
+// Event listeners
+['f-season', 'f-disc', 'f-kat', 'f-poh'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+        if (PRAH_REZIM !== 'rucne' || id === 'f-disc' || id === 'f-kat') applyDefaultPrah();
+        render();
+    });
+});
+document.getElementById('f-search').addEventListener('input', render);
+document.getElementById('f-3l').addEventListener('change', render);
+document.getElementById('f-jen-upoz').addEventListener('change', render);
+document.getElementById('f-jen-sps').addEventListener('change', render);
+document.getElementById('f-razeni-kor').addEventListener('change', render);
+['f-prah2', 'f-prah3'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+        syncPrahy(id);
+        PRAH_REZIM = 'rucne';
+        document.querySelectorAll('.btn-prah').forEach(b => b.classList.remove('active'));
+        render();
+    });
+});
+document.querySelectorAll('.btn-prah').forEach(b => b.addEventListener('click', () => {
+    applyPrah(b.dataset.rezim);
+    render();
+}));
+
+loadData();
+</script>
+
+</body>
+</html>

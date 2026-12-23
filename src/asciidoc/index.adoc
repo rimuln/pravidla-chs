@@ -25,6 +25,8 @@ include::../../locale/_attributes.adoc[]
 
 <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky z pravidel sportovního lezení pro 3. ligu mládeže>> [link:vyjimky_z_pravidel_pro_3_liga_mladez.pdf[PDF verze]]
 
+link:zebricek/index.html[Žebříček závodníků ČHS 2026 – podklad pro omezení startu ve 2. a 3. lize mládeže v roce 2027] (interaktivní, včetně metodiky výpočtu)
+
 Stáhnout vše: link:pravidla-pdf.zip[PDF], link:pravidla-html.zip[HTML]
 
 == Předchozí roky

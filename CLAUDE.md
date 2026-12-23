@@ -72,6 +72,17 @@ Workflow `.github/workflows/publikace.yml` (HTML přes Maven, PDF v Docker image
 - Version/date injected via Maven properties (`revnumber`, `revdate`) or GitHub Actions
 - PDF generation is handled by Docker workflow (Maven PDF execution is commented out in pom.xml)
 
+## Žebříček závodníků (`src/asciidoc/zebricek/`)
+
+Interaktivní žebříček ČHS (čisté HTML + JS, bez backendu): `index.html` + `data.json`. Maven ho jako statický soubor
+zkopíruje do `target/generated-docs/zebricek/`, workflow ho nahraje s webem a index na něj odkazuje; při release se
+archivuje s rootem do složky roku, takže každý ročník pravidel má svůj žebříček.
+
+**Ručně neupravovat** — generuje se z interního toolu v lezeni-repo (`analyza-prostupnost-lig`, gitignorováno):
+pipeline 48/64/77/53 (bodování v `scripts/_bodovani.py`), pak
+`python scripts/85_zebricek_verejny.py --out D:/Pracovni/pravidla-chs/src/asciidoc/zebricek`.
+Odkazy na metodiku a finální dokumenty roku se nastavují v tom skriptu (`METODIKA_URL`, `DOKUMENTY`).
+
 ## Formulář protestu (`src/docs/`)
 
 Dvojjazyčný (CZ/EN) formulář **„Podání protestu na závodě ČHS / Appeal Form"** — jedna strana A4, hlavička s logem ČHS. Strukturou vychází z oficiálního IFSC Appeal Form, ale je přizpůsobený pravidlům ČHS (kapitola 9): **Kategorie** a **Skupina** jsou volná textová pole (ČHS má mnoho kategorií, na rozdíl od WC, kde jsou checkboxy), porotu tvoří Hlavní rozhodčí / Delegát ČHS / Hlavní stavěč.
