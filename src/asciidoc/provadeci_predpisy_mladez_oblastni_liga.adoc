@@ -9,9 +9,9 @@ include::../../locale/_attributes.adoc[]
 :xrefstyle: short
 :toc: left
 :toclevels: 2
-= Prováděcí předpisy ČHS pro závody oblastních lig ve sportovním lezení dětí a mládeže pro rok 2026
+= Prováděcí předpisy ČHS pro závody oblastních lig ve sportovním lezení dětí a mládeže pro rok 2027
 Český horolezecký svaz
-v1.6, 1.1.2026
+v1.7, 1.1.2027
 :title-logo-image: image:logo_chs.jpg[image,width=313,height=164,align="center"]
 :sectnums:
 
@@ -20,7 +20,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 == Obecně
 . Závody oblastních lig v lezení dětí a mládeže jsou organizovány členy Českého horolezeckého svazu a jsou zařazeny do systému soutěží Českého horolezeckého svazu ve sportovním lezení. 
  
-. Závody oblastních lig jsou primárně určené pro začínající závodníky kteří v roce 2026 dosáhnou věku 7 až 19 let. Pořadatel může uspořádat závod oblastní ligy i pro mladší či starší závodníky než je doporučené věkové rozpětí.
+. Závody oblastních lig jsou primárně určené pro začínající závodníky kteří v roce 2027 dosáhnou věku 7 až 19 let. Pořadatel může uspořádat závod oblastní ligy i pro mladší či starší závodníky než je doporučené věkové rozpětí.
 
 
 == Pořadatel 
@@ -31,7 +31,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 . Předregistrace do závodu probíhá takovou formou kterou zvolí pořadatel. Pořadatel může využít elektronické nástroje na webu ČHS pro předregistraci závodníků po dohodě s koordinátorem oblastních lig.
 . Registrace v den závodu na místě je možná v jen se souhlasem pořadatele.
 
-== Typy závodů mládeže pro rok 2026 
+== Typy závodů mládeže pro rok 2027 
 
 . Závody oblastních lig netvoří ucelený seriál závodů a probíhají v následujících disciplínách:
 .. Obtížnost
@@ -56,9 +56,9 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 == Poskytování informací o závodě 
 
-. Každý pořadatel z důvodů plánování ostatních soutěží zažádá koordinátora soutěže Lucii Kalašovou (lucie.kalasova@horosvaz.cz) o zařazení závodu do kalendáře závodů minimálně 20 dní před prvním dnem konání závodu.
+. Každý pořadatel z důvodů plánování ostatních soutěží zažádá koordinátora soutěže Barboru Kaftanovou (barbora.kaftanova@horosvaz.cz) o zařazení závodu do kalendáře závodů minimálně 20 dní před prvním dnem konání závodu.
 
-. Každý pořadatel je povinen nejméně 20 dní před závody vydat propozice závodu včetně pravidel závodu a zaslat je koordinátorovi soutěže (lucie.kalasova@horosvaz.cz) ke zveřejnění v kalendáři závodů ČHS. link:https://www.horosvaz.cz/res/archive/585/101003.docx[Propozice] by měly obsahovat minimálně místo konání, časový harmonogram závodu, formát závodu, jméno hlavního rozhodčího, hlavního stavěče a ředitele závodu, kontakt na pořadatele a pravidla závodu. 
+. Každý pořadatel je povinen nejméně 20 dní před závody vydat propozice závodu včetně pravidel závodu a zaslat je koordinátorovi soutěže (barbora.kaftanova@horosvaz.cz) ke zveřejnění v kalendáři závodů ČHS. link:https://www.horosvaz.cz/res/archive/585/101003.docx[Propozice] by měly obsahovat minimálně místo konání, časový harmonogram závodu, formát závodu, jméno hlavního rozhodčího, hlavního stavěče a ředitele závodu, kontakt na pořadatele a pravidla závodu. 
 
 . Pořadatel je povinen zaslat výsledky ve formátu XLSX koordinátorovi soutěže nejpozději do 72 hodin po skončení závodu.
 
@@ -69,7 +69,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 == Průběh závodů a bezpečnost závodů
 
-Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné v propozicích. Bezpečnost závodu musí splňovat příslušné ustanovení <<pravidla_sl.adoc#,Pravidel sportovního lezení ČHS 2026>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimek ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2026>>.
+Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné v propozicích. Bezpečnost závodu musí splňovat příslušné ustanovení <<pravidla_sl.adoc#,Pravidel sportovního lezení ČHS 2027>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimek ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2027>>.
 
 == Vyhlášení výsledků 
 
@@ -86,4 +86,4 @@ Pro všechny typy závodů platí pravidla pro průběh soutěže zveřejněné 
 == Ostatní 
 
 . ČHS si vyhrazuje právo vyslat svého člena komise, který provede kontrolu závodu se záměrem zhodnocení dodržování stanovených pravidel, a to zejména týkajících se bezpečnosti a regulérnosti závodu.
-. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2026>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2026>>, které jsou pro oblastní ligy doporučující.
+. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2027>> a <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky ze soutěžních pravidel ČHS pro závody mládeže 3. ligy ve sportovním lezení pro rok 2027>>, které jsou pro oblastní ligy doporučující.
