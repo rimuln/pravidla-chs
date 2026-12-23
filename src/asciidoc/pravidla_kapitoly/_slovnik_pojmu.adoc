@@ -70,7 +70,7 @@ Informační tabule: je vývěska umístěná v soutěžním prostoru nebo jeho 
 [cols="2,5",width=50%]
 [.center]
 |===
-|U9  |ročník 2019 a mladší (děti do 8 let včetně)
+|U9  |ročníky 2019 - 2020 (7 - 8 let), pouze ve 3. lize a nižších soutěžích
 |U11 |ročník 2017 - 2018 (děti 9 - 10 let)
 |U13 |ročníky 2015 - 2016 (11 - 12 let)
 |U15 |ročníky 2013 - 2014 (13 - 14 let)

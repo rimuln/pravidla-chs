@@ -45,7 +45,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 . Předběžná registrace je možná pouze elektronicky a končí 6 dní, v neděli 23:59, před dnem konání závodu.
 
-. Dodatečná registrace v den závodu je možná pouze se souhlasem pořadatele a pouze v režimu startu mimo soutěž.
+. Dodatečná registrace v den závodu není možná.
 
 . V případě zrušení předběžné registrace do závodu provedené do termínu ukončení předregistrací, má právo registrující zažádat o vrácení platby ředitele závodu do půlnoci 7. dne po ukončení závodu. Předem provedená platba se vrací na účet plátce do pěti dnů od této žádosti. Při pozdějším zrušení předregistrace se startovné nevrací.
 
@@ -75,7 +75,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 . Všechny závody mládeže ve všech disciplínách jsou otevřené pouze pro české účastníky a cizince kteří mají v České republice trvalý nebo dlouhodobý pobyt. Závody probíhají v <<pravidla_sl.adoc#mezinarodni-format,mezinárodním formátu>>.
 . Na zahraniční závodníky, kteří mají trvalý nebo dlouhodobý pobyt v České republice platí stejné podmínky jako pro české závodníky včetně možnosti umístění v žebříčcích. 
 
-. Závodníci, kteří jsou uvedeni na <<#omezeni-startu,seznamu závodníků s omezením startu v nižších soutěžích>> s omezením pro 2. a 3. ligu, nemohou být hodnoceni v oficiálních výsledcích závodů 2. ligy v disciplíně, pro kterou se na ně omezení vztahuje.
+. Závodníci, kteří jsou uvedeni na <<#omezeni-startu,seznamu závodníků s omezením startu v nižších soutěžích>> s omezením pro 2. a 3. ligu, se nesmí účastnit závodů 2. ligy v disciplíně, pro kterou se na ně omezení vztahuje.
 
 . Pořadatel může omezit maximální počet závodníků, za předpokladu, že tento počet v dané kategorii a pohlaví nesmí klesnout pod 24. Tento počet pak musí být uveden v propozicích závodu.
 
@@ -103,8 +103,8 @@ Zdravotní prohlídka bude požadována i po zahraničních závodnících.
 . Sekce domácích soutěží ČHS sestavuje a zveřejňuje na webu ČHS seznam závodníků s omezením startu v nižších soutěžích (dále jen seznam omezených závodníků). Seznam se sestavuje zvlášť pro obtížnost a pro boulder na základě Žebříčku závodníků ČHS za předchozí kalendářní rok, pro rok 2027 tedy podle žebříčku za rok 2026. Žebříček se sestavuje podle link:zebricek/metodika_zebricku.pdf[Metodiky sestavení Žebříčku]; link:zebricek/index.html[Žebříček závodníků ČHS 2026], jeho link:zebricek/zebricek_2026.pdf[prováděcí dokument] a link:zebricek/omezeni_2027.pdf[seznam omezených závodníků pro rok 2027] jsou součástí těchto pravidel.
 . Výkonnost závodníka vyjadřuje jeho bodový zisk ze tří nejlépe hodnocených závodů v dané disciplíně (TOP 3 Score) podle Žebříčku závodníků ČHS. Věková kategorie se určuje podle ročníku narození pro rok 2027.
 . Hraniční hodnoty stanovil manažer Sekce domácích soutěží ČHS po konzultaci s Poradní skupinou domácích soutěží, koordinátory soutěží a pracovní skupinou pro sestavení žebříčku. Stanoví se dvě úrovně omezení:
-.. *omezení pro 2. a 3. ligu* – závodník s TOP 3 Score 300 b. a více nesmí být v dané disciplíně hodnocen v závodech 2. ani 3. ligy,
-.. *omezení pro 3. ligu* – závodník s TOP 3 Score 150 b. a více smí v dané disciplíně startovat ve 2. lize, ale nesmí být hodnocen v závodech 3. ligy.
+.. *omezení pro 2. a 3. ligu* – závodník s TOP 3 Score 300 b. a více nesmí v dané disciplíně startovat v závodech 2. ani 3. ligy,
+.. *omezení pro 3. ligu* – závodník s TOP 3 Score 150 b. a více smí v dané disciplíně startovat ve 2. lize, ale nesmí startovat v závodech 3. ligy.
 . Bez ohledu na dosažený bodový zisk se omezení vztahuje na závodníky, kteří v předchozím kalendářním roce:
 .. startovali v dané disciplíně na mezinárodním závodě World Climbing nebo World Climbing Europe – omezení pro 2. a 3. ligu,
 .. se umístili na 1. až 3. místě v celkovém pořadí seriálu 2. ligy v dané disciplíně – omezení pro 3. ligu.
@@ -113,7 +113,7 @@ Zdravotní prohlídka bude požadována i po zahraničních závodnících.
 // Výjimka U11 platí od 21. 2. 2025 (původně úplná); 14. 12. 2026 zúžena: U11 nemá omezení pro 2. ligu, omezení pro 3. ligu ano.
 . Seznam omezených závodníků nabývá účinnosti dnem zveřejnění na webu ČHS a nevztahuje se na závody, které proběhly před jeho zveřejněním. Dodržení omezení kontroluje svazový systém předregistrace.
 // Implementace (lezeni-repo): php-lezeni DuvodOmezeni zná jen POHAR a SPS – doplnit důvod pro žebříček a rozlišení úrovně omezení (2. a 3. liga / jen 3. liga).
-. Omezení závodníci se mohou závodu 2. ligy účastnit v režimu mimo soutěž, a to pouze se souhlasem Organizátora a Pořadatele. Takový závodník nemůže být v závodě hodnocen ani oceněn. Před zveřejněním výsledků bude vyškrtnut z celkového pořadí nebo bude jeho umístění ve výsledkové listině přeškrtnuto.
+. Start mimo soutěž není možný. Omezený závodník může na závodě působit jako předlezec, pokud v téže kategorii nezávodí.
 . Sekce domácích soutěží může udělit výjimku (např. návrat po dlouhodobé nemoci) pro závodníka s omezením startu v nižších soutěžích. Žádost musí zpravidla obsahovat lékařskou zprávu a podává se elektronicky emailem na zavody@horosvaz.cz. Sekce domácích soutěží vydá k žádosti o výjimku písemné stanovisko, které bude veřejně dostupné pro členy ČHS.
 
 == Oficiální činovníci

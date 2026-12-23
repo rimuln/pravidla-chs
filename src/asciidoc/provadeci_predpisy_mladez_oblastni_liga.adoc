@@ -56,9 +56,9 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 
 == Poskytování informací o závodě 
 
-. Každý pořadatel z důvodů plánování ostatních soutěží zažádá koordinátora soutěže Lucii Kalašovou (lucie.kalasova@horosvaz.cz) o zařazení závodu do kalendáře závodů minimálně 20 dní před prvním dnem konání závodu.
+. Každý pořadatel z důvodů plánování ostatních soutěží zažádá koordinátora soutěže Barboru Kaftanovou (barbora.kaftanova@horosvaz.cz) o zařazení závodu do kalendáře závodů minimálně 20 dní před prvním dnem konání závodu.
 
-. Každý pořadatel je povinen nejméně 20 dní před závody vydat propozice závodu včetně pravidel závodu a zaslat je koordinátorovi soutěže (lucie.kalasova@horosvaz.cz) ke zveřejnění v kalendáři závodů ČHS. link:https://www.horosvaz.cz/res/archive/585/101003.docx[Propozice] by měly obsahovat minimálně místo konání, časový harmonogram závodu, formát závodu, jméno hlavního rozhodčího, hlavního stavěče a ředitele závodu, kontakt na pořadatele a pravidla závodu. 
+. Každý pořadatel je povinen nejméně 20 dní před závody vydat propozice závodu včetně pravidel závodu a zaslat je koordinátorovi soutěže (barbora.kaftanova@horosvaz.cz) ke zveřejnění v kalendáři závodů ČHS. link:https://www.horosvaz.cz/res/archive/585/101003.docx[Propozice] by měly obsahovat minimálně místo konání, časový harmonogram závodu, formát závodu, jméno hlavního rozhodčího, hlavního stavěče a ředitele závodu, kontakt na pořadatele a pravidla závodu. 
 
 . Pořadatel je povinen zaslat výsledky ve formátu XLSX koordinátorovi soutěže nejpozději do 72 hodin po skončení závodu.
 
