@@ -9,9 +9,9 @@ include::../../locale/_attributes.adoc[]
 :xrefstyle: short
 :toc: left
 :toclevels: 2
-= Prováděcí předpisy sportovního lezení dospělých pro rok 2026
+= Prováděcí předpisy sportovního lezení dospělých pro rok 2027
 Český horolezecký svaz
-v1.6, 1.1.2026
+v1.7, 1.1.2027
 :title-logo-image: image:logo_chs.jpg[image,width=313,height=164,align="center"]
 :sectnums:
 
@@ -93,7 +93,7 @@ Výběrové závody do reprezentace musí být pořádány v open formátu.
 
 == Průběh závodů 
 
-Pro všechny typy závodů platí <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2026>>.
+Pro všechny typy závodů platí <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2027>>.
 
 === Obtížnost
 . Závody nejvyšších soutěží se uskuteční ve dvou dnech: 1. den muži kvalifikace (2 cesty) + ženy kvalifikace (2 cesty), které se lezou bez dodržení <<pravidla_sl.adoc#podminky-izolace,podmínek izolace>>, 2. den muži semifinále + finále, ženy semifinále + finále (vše za dodržení <<pravidla_sl.adoc#podminky-izolace,podmínek izolace>>) /. V případě že závod je zároveň i výběrovým závodem do reprezentace, pak je možné tento závod uspořádat i bez semifinále v jednom dni.
@@ -192,11 +192,11 @@ Pro všechny typy závodů platí <<pravidla_sl.adoc#,Pravidla sportovního leze
 
 == Ostatní 
 
-. Výši finanční a případně jiné podpory závodů nejvyšších soutěží a 1. ligy schvaluje Organizátor. V případě nedodržení Pravidel sportovního lezení ČHS platných pro rok 2026 či ustanovení prováděcích předpisů včetně personálního zajištění bude dotace krácena. 
+. Výši finanční a případně jiné podpory závodů nejvyšších soutěží a 1. ligy schvaluje Organizátor. V případě nedodržení Pravidel sportovního lezení ČHS platných pro rok 2027 či ustanovení prováděcích předpisů včetně personálního zajištění bude dotace krácena. 
 
 . Pro závody 3. ligy mají výše uvedené předpisy doporučující charakter. Zcela závazné jsou pro pořadatele pouze body <<Poskytování informací o závodech>>.<<pioz-1>> a <<Poskytování informací o závodech>>.<<pioz-2>>.<<pioz-4>>.
 
 . Pro závody Oblastních lig mají výše uvedené předpisy doporučující charakter. Pořadatelé mohou pravidla přizpůsobit svým možnostem a místním zvyklostem. Zcela závazné jsou pro pořadatele pouze body <<Poskytování informací o závodech>>.<<pioz-1>> a <<Poskytování informací o závodech>>.<<pioz-2>>.<<pioz-5>>.
 
 
-. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2026>>
+. Nedílnou součástí těchto předpisů jsou <<pravidla_sl.adoc#,Pravidla sportovního lezení ČHS 2027>>

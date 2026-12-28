@@ -194,13 +194,11 @@ a v každém případě bouldrový rozhodčí zvedne ruku a oznámí „TOP“
 Finální body za boulder je větší hodnota z <<ppkkb-a,a.>> nebo <<ppkkb-b,b.>> a 0. Hodnota nemůže být záporná.
 . Celkové body soutěžícího v kole jsou součet bodů z jednotlivých boulderů.
 . Soutěžící jsou následně setříděni od největší hodnoty po nejmenší.
-. Nastane-li na nějaké pozici remíza, vezmou se v úvahu výsledky soutěžících z předchozího kola.
-. Nastane-li remíza na prvních třech místech ve finálovém kole poté, co bylo aplikováno zpětné hodnocení, jejích umístění bude vyhodnoceno následovně:
-.. [[ppkk-a]]porovnáním nejlepších výsledků každého závodníka ve finálovém kole, počínaje počtem Topů získaných na první pokus, potom počtem Topů získaných na druhý pokus atd.
-.. [[ppkk-b]]pokud porovnání podle <<ppkk-a,a.>> nerozhodlo, pak porovnáním ve finálovém kole počtu získaných Zón na první pokus, potom počtu Zón na druhý pokus atd.
-.. [[ppkk-c]]pokud soutěžící zůstali na prvním, druhém případně třetím místě stále nerozřazeni po aplikování <<ppkk-a,a.>> a <<ppkk-b,b.>>, pak proces bude opakován s výsledky ze semifinálového kola, případně pokud je to možné z kvalifikačního kola. (např. pokud byla jen jedna skupina, případně více skupin lezlo identické bouldery)
-.. pokud soutěžící zůstali na prvním, druhém případně třetím místě stále nerozřazeni po aplikování <<ppkk-a,a.>>, <<ppkk-b,b.>> a <<ppkk-c,c.>>, pak budou hodnoceni na stejné pozici.
-. Nastane-li remíza na jiných místech, pak příslušní závodníci budou hodnocení na stejné pozici.
+. Nastane-li na nějaké pozici remíza, bude v každém kole rozhodnuto postupně podle následujících kritérií:
+.. [[ppkk-a]]zpětným hodnocením, tedy podle umístění soutěžících v předchozím kole. Toto kritérium se nepoužije u prvního kola závodu a v případě, že předchozí kolo lezlo více skupin na rozdílných boulderech;
+.. [[ppkk-b]]pokud porovnání podle <<ppkk-a,a.>> nerozhodlo, pak nižším celkovým počtem pokusů na úspěšně dokončených boulderech v daném kole;
+.. [[ppkk-c]]pokud porovnání podle <<ppkk-a,a.>> a <<ppkk-b,b.>> nerozhodlo, pak nižším celkovým počtem pokusů potřebných k získání zón v daném kole, a to včetně zón na úspěšně dokončených boulderech.
+. Nastane-li remíza i po aplikování <<ppkk-a,a.>>, <<ppkk-b,b.>> a <<ppkk-c,c.>>, pak příslušní závodníci budou hodnoceni na stejné pozici.
 
 [#stanoveny-pocet-soutezicich-pro-kazde-kolo-boulder]
 === STANOVENÝ POČET SOUTĚŽÍCÍCH PRO KAŽDÉ KOLO

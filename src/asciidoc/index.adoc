@@ -5,7 +5,7 @@ include::../../locale/_attributes.adoc[]
 
 == Aktuální rok
 
-<<souhrn_zmen_2026.adoc#,Souhrn změn v pravidlech a prováděcích předpisech pro rok 2026>> [link:souhrn_zmen_2026.pdf[PDF verze]]
+<<souhrn_zmen_2027.adoc#,Souhrn změn v pravidlech a prováděcích předpisech pro rok 2027>> [link:souhrn_zmen_2027.pdf[PDF verze]]
 
 <<pravidla_sl.adoc#,Pravidla sportovního lezení>> [link:pravidla_sl.pdf[PDF verze]]
 
@@ -25,10 +25,15 @@ include::../../locale/_attributes.adoc[]
 
 <<vyjimky_z_pravidel_pro_3_liga_mladez.adoc#,Výjimky z pravidel sportovního lezení pro 3. ligu mládeže>> [link:vyjimky_z_pravidel_pro_3_liga_mladez.pdf[PDF verze]]
 
+link:zebricek/index.html[Žebříček závodníků ČHS 2026] (interaktivní) [link:zebricek/zebricek_2026.pdf[prováděcí dokument – soutěže a bodovací tabulky (PDF)], link:zebricek/metodika_zebricku.pdf[metodika (PDF)]]
+
+link:zebricek/omezeni_2027.pdf[Seznam závodníků s omezením startu ve 2. a 3. lize mládeže pro rok 2027] [PDF]
+
 Stáhnout vše: link:pravidla-pdf.zip[PDF], link:pravidla-html.zip[HTML]
 
 == Předchozí roky
 
+- link:2026[Pravidla a prováděcí předpisy pro rok 2026]
 - link:2025[Pravidla a prováděcí předpisy pro rok 2025]
 - link:2024[Pravidla a prováděcí předpisy pro rok 2024]
 - link:2023[Pravidla a prováděcí předpisy pro rok 2023]
