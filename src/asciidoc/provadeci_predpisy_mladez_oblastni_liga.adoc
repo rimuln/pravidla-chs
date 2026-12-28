@@ -28,7 +28,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 . Každá právnická i fyzická osoba registrovaná v Českém horolezeckém svazu (dále jen ČHS), má právo uspořádat závod(y) oblastní ligy.
 . Vzájemné vztahy pořadatele a ČHS včetně jejich práv a povinností upravuje tento dokument.
 . Pořadatel má právo vybírat startovné od všech závodníků
-. Předregistrace do závodu probíhá takovou formou kterou zvolí pořadatel. Pořadatel může využít elektronické nástroje na webu ČHS pro předregistraci závodníků po dohodě s koordinátorem oblastních lig.
+. Předregistrace do závodu probíhá takovou formou kterou zvolí pořadatel. Pořadatel může po dohodě s koordinátorem oblastních lig využít předregistrační systém Výsledkového servisu.
 . Registrace v den závodu na místě je možná v jen se souhlasem pořadatele.
 
 == Typy závodů mládeže pro rok 2027 
@@ -65,7 +65,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
 . Konečná výsledková listina musí obsahovat jméno, příjmení, rok narození, oddílovou příslušnost závodníka (pokud je registrován) a jeho konečné umístění v závodě v jeho kategorii. 
 
 . Zpracování výsledků zajišťuje pořadatel. Pořadatel může využít výsledkové aplikace dodané svazem. 
-. Předregistraci závodníků zajišťuje pořadatel. Pořadatel může využít svazový systém předregistrace závodníků.
+. Předregistraci závodníků zajišťuje pořadatel. Pořadatel může využít předregistrační systém Výsledkového servisu.
 
 == Průběh závodů a bezpečnost závodů
 

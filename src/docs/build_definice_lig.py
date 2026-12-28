@@ -26,9 +26,10 @@ NA, SDS, PO = "Návrat Lumír", "Sekce domácích soutěží ČHS", "pořadatel"
 SZ = "sportovec / zákonný zástupce"
 PROP = "dle pokynů pořadatele (v propozicích)"
 NE = "není možná"
+REG_OL = "předregistrační systém Výsledkového servisu, nebo vlastní systém pořadatele (dle propozic)"
 LIC = ("Závodní registrace (licence)", "povinná; nevztahuje se na sportovce bez českého občanství", "oddíl")
 BEZ_LIC = ("Závodní registrace (licence)", "není požadována", "X")
-ONLINE = ("Registrace – oddíloví členové", "elektronicky přes modul Předseda; registrační portál pro individuální přihlášky", "oddíl; závodník")
+ONLINE = ("Registrace – oddíloví členové", "elektronicky přes modul Předseda (ČHS); předregistrační systém Výsledkového servisu pro individuální přihlášky", "oddíl; závodník")
 PROHLIDKA = ("Zdravotní prohlídka", "platná v den závodu, zadaná v modulu Předseda; prohlášení nestačí", SZ + "; oddíl")
 VRACENI = "převodem; žádost podat nejpozději do půlnoci 7. dne po závodě"
 VYSL = [("Výsledky – zpracování", "pouze přes program „Výsledkový servis“ od L&M Návratovi", NA),
@@ -38,11 +39,11 @@ SEZNAM = WEB + "zebricek/omezeni_2027.pdf"
 # (název, podtitul, neorganizované sloupce, označení sloupce R, řádky)
 LIGY = [
     ("1. liga / ČP", "Český pohár do 15 let (U11–U15) · Český pohár mládeže (U17–U21) · Český pohár dospělých", {"U9"}, "R", [
-        ("Členství ČHS", "musí být členem ČHS v oddíle; cizinec turista musí být členem oddílu „CIZINEC“", "oddíl; Trávníková Ivana"),
+        ("Členství ČHS", "musí být členem ČHS v oddíle; neplatí pro cizince turisty", "oddíl"),
         LIC, ONLINE,
         ("Registrace – individuální členové", NE, "X"),
         ("Registrace – nečlenové", NE, "X"),
-        ("Registrace – cizinci turisti", "provádí koordinátor soutěže na základě e-mailové přihlášky; ne na MČR U11, U13 a U15", ZP),
+        ("Registrace – cizinci turisti", "předregistrační systém Výsledkového servisu pro individuální přihlášky; ne na MČR U11, U13 a U15", "závodník"),
         ("Registrace – začátek", "nejdříve 19 dní před závodem, zpravidla v pondělí od 12:00", ZP),
         ("Registrace – konec", "6 dní před závodem, zpravidla v neděli ve 23:59; uvedeno v detailu závodu na webu ČHS", ZP),
         ("Registrace – po termínu", NE, "X"),
@@ -67,7 +68,7 @@ LIGY = [
         ("Registrace – konec", "6 dní před závodem, v neděli 23:59; uvedeno v detailu závodu na webu ČHS", RU),
         ("Registrace – po termínu", "pouze se souhlasem koordinátora a pořadatele", RU),
         ("Registrace – na závodě", NE, "X"),
-        ("Startovné – Češi, cizinci s pobytem", "500 Kč předem na účet pořadatele, nebo 800 Kč při platbě na místě", PO),
+        ("Startovné – Češi, cizinci s pobytem", "500 Kč předem: přes modul Předseda na účet ČHS (pořadatel fakturuje ČHS), individuální přihláška na účet pořadatele;\n800 Kč při platbě na místě", PO),
         ("Startovné – cizinci turisti", "X", "X"),
         ("Startovné – vrácení", VRACENI, PO),
         PROHLIDKA,
@@ -80,7 +81,7 @@ LIGY = [
     ("3. liga", "samostatné závody, netvoří seriál", {"R"}, "R", [
         ("Členství ČHS", "musí být členem ČHS", "oddíl; závodník"),
         BEZ_LIC,
-        ("Registrace – členové se zdravotní prohlídkou v systému ČHS", "online v kalendáři závodů na webu ČHS = garantované místo", RU + "; " + PO),
+        ("Registrace – členové se zdravotní prohlídkou v systému ČHS", "online v předregistračním systému Výsledkového servisu (odkaz v kalendáři závodů na webu ČHS)\n= garantované místo", NA + "; " + PO),
         ("Registrace – členové bez zdravotní prohlídky v systému ČHS", "pouze na místě v den závodu, se souhlasem pořadatele a s podepsaným prohlášením pro daný závod\n= negarantované místo", PO),
         ("Registrace – nečlenové", "není možná; mohou startovat v oblastních ligách", "X"),
         ("Registrace – cizinci turisti", "není možná; mohou startovat v oblastních ligách", "X"),
@@ -101,7 +102,8 @@ LIGY = [
     ("Oblastní ligy", "samostatné závody, nezapočítávají se do žebříčku ČHS", set(), "R/K", [
         ("Členství ČHS", "členové i nečlenové ČHS", "oddíl; zákonný zástupce"),
         BEZ_LIC,
-        *[("Registrace – " + x, PROP, PO) for x in ("oddíloví členové", "individuální členové", "nečlenové", "cizinci turisti", "začátek", "konec")],
+        *[("Registrace – " + x, REG_OL, PO) for x in ("oddíloví členové", "individuální členové", "nečlenové", "cizinci turisti")],
+        *[("Registrace – " + x, PROP, PO) for x in ("začátek", "konec")],
         ("Registrace – po termínu", "dle rozhodnutí pořadatele", PO),
         ("Registrace – na závodě", "jen se souhlasem pořadatele = negarantované místo", PO),
         ("Startovné – Češi, cizinci s pobytem", PROP, PO),

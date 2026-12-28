@@ -44,7 +44,7 @@ ifdef::backend-html5[<<index.adoc#,Zpět na seznam dokumentů>>]
                         ^| *na místě*       ^| 400 Kč
 |===
 
-. Předregistrace do závodu probíhá přes online systém v kalendáři závodů na stránkách ČHS. Je možná pouze pro členy ČHS, kteří mají v systému ČHS evidovanou platnou zdravotní prohlídku.
+. Předregistrace do závodu probíhá přes předregistrační systém Výsledkového servisu (odkaz v kalendáři závodů na webu ČHS). Je možná pouze pro členy ČHS, kteří mají v systému ČHS evidovanou platnou zdravotní prohlídku.
 . Dodatečná registrace v den závodu na místě je možná jen pro členy ČHS a se souhlasem pořadatele. Závodník, který nemá v systému ČHS evidovanou platnou zdravotní prohlídku, předloží podepsané https://www.horosvaz.cz/res/archive/587/100987.pdf[prohlášení o zdravotní způsobilosti], které platí pouze pro daný závod. Za závodníka mladšího 18 let prohlášení podepisuje zákonný zástupce.
 . Podrobnější informace pro pořadatele lze najít v link:https://www.horosvaz.cz/res/archive/599/102456.pdf[Manuálu pořadatele pro 3. ligu]
 
@@ -109,7 +109,7 @@ Stavěč ČHS je absolvent samostatného školení stavěčů ČHS, které poř�
 . Konečná výsledková listina musí obsahovat jméno, příjmení, rok narození, oddílovou příslušnost závodníka, státní příslušnost závodníka (u zahraničních účastníků) a jeho výkony dosažené ve všech kolech (pokud možno v jedné tabulce). Na všech výsledkových listinách musí být uveden čas vydání této listiny a podpis hlavního rozhodčího.
 
 . Pro zpracování výsledků musí pořadatel využít výsledkové aplikace dodané svazem. 
-. Pro předregistraci musí pořadatel využít svazový systém předregistrace závodníků.
+. Pro předregistraci musí pořadatel využít předregistrační systém Výsledkového servisu.
 
 == Průběh závodů a bezpečnost závodů
 
