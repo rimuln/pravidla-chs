@@ -175,7 +175,7 @@ fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
 fp.paragraph_format.space_before = Pt(0)
 for i, ln in enumerate([
     "Výtah z Pravidel sportovního lezení ČHS 2027, kapitoly 3, 8 a 9 – plné znění: www.horosvaz.cz/pravidla-sportovniho-lezeni",
-    "Český horolezecký svaz, Nádražní 29/21, 150 00 Praha 5 – Smíchov, info@horosvaz.cz",
+    "Český horolezecký svaz, Belgická 642/15, 120 00 Praha 2, info@horosvaz.cz",
 ]):
     r = fp.add_run(("\n" if i else "") + ln)
     r.font.size = Pt(7.5)

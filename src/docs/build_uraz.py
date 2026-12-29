@@ -138,7 +138,7 @@ fp = footer.paragraphs[0]
 fp.paragraph_format.space_before = Pt(0)
 for i, ln in enumerate([
     "Český horolezecký svaz, IČ: 00460001",
-    "Nádražní 29/21, 150 00 Praha 5 – Smíchov",
+    "Belgická 642/15, 120 00 Praha 2",
     "Tel.: +420 273 136 385, e-mail: info@horosvaz.cz, www.horosvaz.cz",
 ]):
     r = fp.add_run(("\n" if i else "") + ln)

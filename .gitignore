@@ -2,3 +2,4 @@ target
 /src/asciidoc/*.pdf
 tokengithub.txt
 /src/asciidoc/images/stem-*.svg
+__pycache__/

@@ -13,8 +13,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+import chs_hlavickovy_papir
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGO = os.path.join(HERE, "logo_chs_print.png")
 OUT = os.path.join(HERE, "Definice_urovni_soutezi_CHS_2027.docx")
 WEB = "https://www.horosvaz.cz/pravidla-sportovniho-lezeni/"
 KAT = ["U9", "U11", "U13", "U15", "U17", "U19", "U21", "Dospělí"]
@@ -192,16 +193,15 @@ s = doc.sections[0]
 s.orientation = WD_ORIENT.LANDSCAPE
 s.page_width, s.page_height = Cm(29.7), Cm(21.0)
 s.left_margin = s.right_margin = Cm(1.5)
-s.top_margin, s.bottom_margin = Cm(2.6), Cm(1.5)
-s.header_distance, s.footer_distance = Cm(0.6), Cm(0.5)
+s.top_margin, s.bottom_margin = Cm(3.2), Cm(3.3)
+s.header_distance, s.footer_distance = Cm(0.8), Cm(0.5)
 hp = s.header.paragraphs[0]
-hp.add_run().add_picture(LOGO, height=Cm(1.4))
-r = hp.add_run("    Definice úrovní ligových soutěží ČHS 2027")
+hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+chs_hlavickovy_papir.pouzij(s, header_run=hp.add_run())
+r = hp.add_run("Definice úrovní ligových soutěží ČHS 2027")
 r.bold, r.font.size = True, Pt(14)
-fp = s.footer.paragraphs[0]
-fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-r = fp.add_run("B = boulder, O = obtížnost, R = rychlost, K = kombinace. Cizinec turista = cizinec bez trvalého nebo dlouhodobého pobytu v ČR. "
-               "Závazné je znění pravidel a prováděcích předpisů ČHS.")
+r = hp.add_run("\nB = boulder, O = obtížnost, R = rychlost, K = kombinace. Cizinec turista = cizinec bez trvalého nebo dlouhodobého pobytu v ČR."
+               "\nZávazné je znění pravidel a prováděcích předpisů ČHS.")
 r.font.size, r.font.color.rgb = Pt(7.5), RGBColor(0x60, 0x60, 0x60)
 
 for i, liga in enumerate(LIGY):

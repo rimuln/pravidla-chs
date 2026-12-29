@@ -83,8 +83,8 @@ pipeline 48/64/77/53 (bodování v `scripts/_bodovani.py`), pak
 `python scripts/85_zebricek_verejny.py --out D:/Pracovni/pravidla-chs/src/asciidoc/zebricek`.
 Odkazy na metodiku a finální dokumenty roku se nastavují v tom skriptu (`METODIKA_URL`, `DOKUMENTY`).
 
-PDF dokumenty ve stejné složce (`metodika_zebricku.pdf`, `zebricek_2026.pdf`, `omezeni_2027.pdf`) jsou v šabloně
-dokumentů ČHS (logo + patička jako formuláře v `src/docs/`) a generují se z veřejné verze, aby seznam omezených
+PDF dokumenty ve stejné složce (`metodika_zebricku.pdf`, `zebricek_2026.pdf`, `omezeni_2027.pdf`) jsou na hlavičkovém
+papíru ČHS 2026 (`src/docs/chs_hlavickovy_papir.py`, obrázky převzaté z oficiální šablony Wordu) a generují se z veřejné verze, aby seznam omezených
 počítal stejný kód jako stránka:
 `node scripts/86_omezeni_export.js <zebricek/index.html> <zebricek/data.json> data/processed/omezeni_2027_export.json`,
 pak `python scripts/87_zebricek_pdf.py --out D:/Pracovni/pravidla-chs/src/asciidoc/zebricek` (docx → PDF přes MS Word).
